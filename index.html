@@ -16,25 +16,19 @@
   <nav class="nav" aria-label="Sekcie">
     <a href="#obed">Obed</a>
     <a href="#vecer">Večer</a>
+    <a href="#izby">Izby</a>
     <a href="#pripravujeme">Čo pripravujeme</a>
   </nav>
   <a class="top-tel" href="tel:+421376513333">037 651 3333</a>
 </header>
 
-<!-- Jeden kruh, ktorý sa pri listovaní mení: pec → tanier → slnko -->
-<div class="orb" aria-hidden="true">
-  <div class="orb-layer orb-oven"></div>
-  <div class="orb-layer orb-plate"></div>
-  <div class="orb-layer orb-sun"></div>
-</div>
-
 <main>
   <!-- 1. RÁNO -->
-  <section id="rano" class="sec sec-rano" data-bg="#ffffff">
-    <div class="rano-dial">
-      <svg class="dial" viewBox="0 0 400 400" role="img" aria-label="Deň v Toscane"></svg>
-      <div class="anchor" data-anchor="oven"><div class="static orb-oven"></div></div>
-    </div>
+  <section id="rano" class="sec sec-rano" data-bg="#0d0705">
+    <picture class="rano-foto" aria-hidden="true">
+      <source media="(min-width: 960px)" srcset="img/pec-siroka.jpg">
+      <img src="img/pec-tel.jpg" alt="" width="1080" height="1350" fetchpriority="high">
+    </picture>
     <div class="rano-text">
       <p class="now"><span class="now-text">Ráno v Nitre</span></p>
       <h1 class="h1">V Nitre pečieme <em>od 8.&nbsp;8.&nbsp;1993</em></h1>
@@ -49,7 +43,7 @@
   <!-- 2. OBED -->
   <section id="obed" class="sec sec-obed" data-bg="#f4f1ea">
     <div class="obed-photo">
-      <div class="anchor" data-anchor="plate"><div class="static orb-plate"></div></div>
+      <div class="anchor"><div class="static orb-plate"></div></div>
     </div>
     <div class="obed-text">
       <p class="sample">Ukážka menu zo štvrtka 17. 12.</p>
@@ -64,20 +58,24 @@
       </ul>
       <ul class="note"><li>Tiramisu 5,50 €</li><li>Obal 0,50 €</li><li>Donáška po Nitre 1 €</li><li>Platba stravnými lístkami aj kartou</li></ul>
       <a class="btn" href="tel:+421902065265">Objednať obed 0902 065 265</a>
-      <div class="insta">
-        <img src="img/lasagne.jpg" alt="Lasagne s ragú bolognese" width="400" height="400" loading="lazy">
-        <img src="img/tagliatelle.jpg" alt="Tagliatelle s burratou" width="400" height="400" loading="lazy">
-        <img src="img/tortellini.jpg" alt="Tortellini s ragú" width="400" height="400" loading="lazy">
+      <div class="jedla-head"><b>Z našej kuchyne</b><span>Fotky z Instagramu @restauraciatoscana</span></div>
+      <div class="jedla">
+        <img src="img/jedlo-1.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-2.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-3.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-4.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-5.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-6.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-7.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-8.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
+        <img src="img/jedlo-9.jpg" alt="Jedlo z našej kuchyne" width="440" height="550" loading="lazy">
       </div>
     </div>
   </section>
 
   <!-- 3. VEČER -->
   <section id="vecer" class="sec sec-vecer" data-bg="#241c17">
-    <div class="vecer-sky">
-      <div class="anchor" data-anchor="sun"><div class="static orb-sun"></div></div>
-      <div class="horizon"></div>
-    </div>
+    <figure class="vecer-foto"><img src="img/terasa.jpg" alt="Výhľad z našej terasy na Nitriansky hrad" width="1600" height="1313" loading="lazy"></figure>
     <div class="vecer-text">
       <h2 class="h2">Večer s výhľadom na hrad</h2>
       <p class="lead">Z našej terasy vidno Nitriansky hrad. Rodinná oslava, večera vo dvojici alebo len pizza po práci.</p>
@@ -85,15 +83,27 @@
     </div>
   </section>
 
-  <!-- 4. NOC: čo bude v hotovom webe -->
+  <!-- 4. IZBY -->
+  <section id="izby" class="sec sec-izby" data-bg="#1b1411">
+    <figure class="izby-foto"><img src="img/izba.jpg" alt="Izba v penzióne Toscana" width="1600" height="1062" loading="lazy"></figure>
+    <div class="izby-text">
+      <p class="kicker">Penzión Toscana ***</p>
+      <h2 class="h2">Izby nad reštauráciou</h2>
+      <p class="lead">5 dvojlôžkových izieb, 2 trojlôžkové a apartmán. Raňajky sú v cene, na želanie aj polpenzia alebo plná penzia.</p>
+      <ul class="izby-list"><li>Sprcha a WC</li><li>TV a Wi-Fi</li><li>Minibar</li><li>Prístelka a detská postieľka</li></ul>
+      <a class="btn btn-light" href="tel:+421376513333">Rezervovať izbu</a>
+    </div>
+  </section>
+
+  <!-- 5. NOC: čo bude v hotovom webe -->
   <section id="pripravujeme" class="sec sec-noc" data-bg="#16110e">
     <p class="kicker">V hotovom webe</p>
-    <h2 class="h3">Od obeda až po raňajky</h2>
+    <h2 class="h3">Celý dom na jednom mieste</h2>
     <ul class="later">
       <li><b>Pizza z pece</b><span>Celý jedálny lístok, pizza 33 a 40 cm</span></li>
-      <li><b>Donáška</b><span>Po Nitre za 1 €</span></li>
-      <li><b>Izby</b><span>5 dvojlôžkových, 2 trojlôžkové a apartmán nad reštauráciou</span></li>
-      <li><b>Raňajky</b><span>V cene ubytovania</span></li>
+      <li><b>Donáška</b><span>Po Nitre za 1 €, objednávka online</span></li>
+      <li><b>Menu na celý týždeň</b><span>Obedy od pondelka do piatku</span></li>
+      <li><b>Prehliadka 360°</b><span>Reštaurácia aj izby</span></li>
     </ul>
     <div class="contact">
       <p class="addr">Pizzeria Ristorante Toscana<br>Dolnozoborská 3335/70, Nitra</p>

@@ -55,31 +55,32 @@ main { position: relative; z-index: 2; }
 .btn:hover { background: #c81f15; }
 .btn-soft { background: rgba(22,24,29,.06); color: var(--text); }
 .btn-soft:hover { background: rgba(22,24,29,.1); }
-.btn-light { background: rgba(255,255,255,.12); color: #fff; }
-.btn-light:hover { background: rgba(255,255,255,.2); }
+.btn-light { background: #fff; color: var(--text); }
+.btn-light:hover { background: var(--svetlo); }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--svetlo); outline-offset: 3px; }
 
-/* kruh */
+/* tanier pri menu */
 .anchor { position: relative; border-radius: 50%; }
 .static { position: absolute; inset: 0; border-radius: 50%; }
-.motion .static { visibility: hidden; }
-.orb { display: none; }
-.motion .orb { display: block; position: fixed; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; z-index: 1; pointer-events: none; will-change: transform; transform-origin: 0 0; }
-.orb-layer { position: absolute; inset: 0; border-radius: 50%; }
-.orb-oven { background: #120c09 url(img/pec.jpg) center / cover; }
 .orb-plate { background: url(img/tanier.jpg) center / cover; }
-.orb-sun { background: radial-gradient(circle at 50% 50%, #fff2c4 0%, var(--svetlo) 45%, #f0892c 100%); }
 
-/* 1. ráno */
-.sec-rano { min-height: 100svh; padding-top: 72px; padding-bottom: calc(var(--bar) + 24px); display: flex; flex-direction: column; justify-content: center; gap: 22px; }
-.rano-dial { position: relative; width: min(340px, 86vw); aspect-ratio: 1; margin: 0 auto; }
-.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dial a { cursor: pointer; }
-.dial text { font-family: var(--sans); fill: var(--text); }
-.rano-dial .anchor { position: absolute; left: 22%; top: 22%; width: 56%; height: 56%; }
-.now { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--paradajka); }
-.rano-text .h1 { margin-top: 12px; }
+/* 1. ráno: oheň z pece na celú obrazovku */
+.sec-rano { position: relative; min-height: 100svh; padding-top: 96px; padding-bottom: calc(var(--bar) + 28px); display: flex; flex-direction: column; justify-content: flex-end; background: #0d0705; color: #fff; overflow: hidden; }
+.motion .sec-rano { background: #0d0705; }
+.rano-foto { position: absolute; left: 0; right: 0; top: 0; height: 64%; z-index: 0; }
+.rano-foto img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 55%; }
+.rano-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13,7,5,.45) 0%, transparent 18%, transparent 62%, #0d0705 100%); }
+.rano-text { position: relative; z-index: 1; }
+.sec-rano .h1 { color: #fff; }
+.sec-rano .h1 em { color: var(--svetlo); }
+.sec-rano .lead { color: rgba(255,255,255,.84); }
+.sec-rano .btn-soft { background: rgba(255,255,255,.16); color: #fff; }
+.sec-rano .btn-soft:hover { background: rgba(255,255,255,.24); }
+.top { color: #fff; }
+.logo { background: #fff; padding: 8px 10px; border-radius: 6px; display: inline-block; }
+.logo img { height: 40px; }
+.now { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.86); }
+.rano-text .h1 { margin-top: 10px; }
 .rano-text .lead { font-size: 15px; margin-top: 14px; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
 
@@ -97,16 +98,33 @@ main { position: relative; z-index: 2; }
 .menu span { font-weight: 600; font-size: 16px; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .note { list-style: none; font-size: 13px; color: var(--mute); margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .obed-text .btn { width: 100%; }
-.insta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 28px; }
-.insta img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.jedla-head { display: flex; flex-direction: column; gap: 2px; margin-top: 40px; }
+.jedla-head b { font-family: var(--head); font-weight: 600; font-size: 22px; }
+.jedla-head span { font-size: 13px; color: var(--mute); }
+.jedla { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 14px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 6px; scrollbar-width: none; }
+.jedla::-webkit-scrollbar { display: none; }
+.jedla img { flex: 0 0 auto; width: 62%; max-width: 260px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; scroll-snap-align: start; }
 
-/* 3. večer */
-.sec-vecer { padding-top: 60px; padding-bottom: 80px; overflow: hidden; }
-.vecer-sky { position: relative; height: 300px; }
-.vecer-sky .anchor { position: absolute; width: 170px; height: 170px; right: 18px; top: 70px; }
-.horizon { position: absolute; left: calc(var(--pad) * -1); right: calc(var(--pad) * -1); top: 200px; bottom: -400px; background: #241c17; border-top: 1px solid rgba(255,194,74,.45); z-index: 6; }
-.vecer-text { position: relative; z-index: 7; margin-top: -60px; }
+/* 3. večer: skutočná fotka z terasy */
+.sec-vecer { padding-top: 0; padding-bottom: 72px; }
+.vecer-foto { margin: 0 calc(var(--pad) * -1); position: relative; }
+.vecer-foto img { width: 100%; height: auto; }
+.vecer-foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, #241c17); }
+.vecer-text { position: relative; margin-top: 18px; }
 .vecer-text .btn { margin-top: 26px; width: 100%; }
+
+/* 4. izby */
+.sec-izby { background: #1b1411; color: #fff4e8; padding-top: 24px; padding-bottom: 72px; }
+.izby-foto { margin: 0 calc(var(--pad) * -1); }
+.izby-foto img { width: 100%; height: auto; }
+.izby-text { margin-top: 24px; }
+.sec-izby .kicker { margin-bottom: 8px; }
+.sec-izby .h2 { color: #fff4e8; font-size: clamp(38px, 10vw, 72px); }
+.sec-izby .lead { color: rgba(255,236,214,.78); }
+.izby-list { list-style: none; margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 15px; color: rgba(255,236,214,.86); }
+.izby-list li { padding-top: 10px; border-top: 1px solid rgba(255,236,214,.14); }
+.sec-izby .btn { margin-top: 28px; width: 100%; background: #fff; color: var(--text); }
+.sec-izby .btn:hover { background: var(--svetlo); }
 
 /* 4. noc: teplá tma, ako reštaurácia po zotmení */
 .sec-noc { padding-top: 72px; padding-bottom: calc(var(--bar) + 40px); }
@@ -134,9 +152,12 @@ main { position: relative; z-index: 2; }
   .nav a { text-decoration: none; }
   .bar { display: none; }
 
-  .sec-rano { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-bottom: 60px; padding-top: 90px; }
-  .rano-text { order: -1; }
-  .rano-dial { width: min(540px, 38vw); margin-right: 60px; }
+  .sec-rano { min-height: 100vh; padding: 140px var(--pad) 90px; }
+  .rano-foto { height: auto; inset: 0; }
+  .rano-foto img { object-position: 50% 50%; }
+  .rano-foto::after { background: linear-gradient(90deg, rgba(13,7,5,.94) 0%, rgba(13,7,5,.7) 34%, transparent 62%), linear-gradient(rgba(13,7,5,.5), transparent 20%); }
+  .rano-text { max-width: 620px; }
+  .logo img { height: 52px; }
   .h1 { font-size: clamp(64px, 6.6vw, 104px); }
   .rano-text .lead { font-size: 17px; }
   .actions { display: flex; gap: 14px; }
@@ -149,15 +170,20 @@ main { position: relative; z-index: 2; }
   .menu small { font-size: 13px; }
   .menu span { font-size: 19px; }
   .obed-text .btn { width: auto; }
-  .insta { width: 420px; }
+  .jedla { margin: 14px 0 0; padding: 0 0 6px; }
+  .jedla img { width: 210px; }
 
-  .sec-vecer { display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 90vh; padding-top: 120px; padding-bottom: 120px; }
-  .vecer-text { order: -1; margin-top: 0; max-width: 560px; }
+  .sec-vecer { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding-top: 120px; padding-bottom: 120px; }
+  .vecer-foto { margin: 0; order: 2; }
+  .vecer-foto img { border-radius: 8px; }
+  .vecer-foto::after { display: none; }
+  .vecer-text { margin-top: 0; }
   .vecer-text .btn { width: auto; }
-  .vecer-sky { position: static; height: 520px; }
-  .vecer-sky .anchor { width: 300px; height: 300px; right: 14%; top: 150px; }
-  .horizon { left: 0; right: 0; top: 390px; bottom: 0; }
-  .vecer-text { padding-bottom: 10px; }
+  .sec-izby { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; padding-top: 60px; padding-bottom: 120px; }
+  .izby-foto { margin: 0; }
+  .izby-foto img { border-radius: 8px; }
+  .izby-text { margin-top: 0; }
+  .sec-izby .btn { width: auto; }
 
   .sec-noc { padding-top: 120px; padding-bottom: 60px; max-width: none; }
   .sec-noc > * { max-width: 760px; margin-left: auto; margin-right: auto; }
