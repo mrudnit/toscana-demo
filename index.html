@@ -21,17 +21,20 @@
   <a class="top-tel" href="tel:+421376513333">037 651 3333</a>
 </header>
 
-<!-- Scény: pevné pozadia, medzi nimi sa otvára kruh -->
-<div class="scenes" aria-hidden="true">
-  <div class="scene s-pec"></div>
-  <div class="scene s-obed"><div class="plate"></div></div>
-  <div class="scene s-terasa"><i class="dusk"></i></div>
-  <div class="scene s-izba"></div>
+<!-- Jeden kruh, ktorý sa pri listovaní mení: pec → tanier → slnko -->
+<div class="orb" aria-hidden="true">
+  <div class="orb-layer orb-oven"></div>
+  <div class="orb-layer orb-plate"></div>
+  <div class="orb-layer orb-sun"></div>
 </div>
 
 <main>
   <!-- 1. RÁNO -->
-  <section id="rano" class="sec sec-rano">
+  <section id="rano" class="sec sec-rano" data-bg="#ffffff">
+    <div class="rano-dial">
+      <svg class="dial" viewBox="0 0 400 400" role="img" aria-label="Deň v Toscane"></svg>
+      <div class="anchor" data-anchor="oven"><div class="static orb-oven"></div></div>
+    </div>
     <div class="rano-text">
       <p class="now"><span class="now-text">Ráno v Nitre</span></p>
       <h1 class="h1">V Nitre pečieme <em>od 8.&nbsp;8.&nbsp;1993</em></h1>
@@ -44,8 +47,7 @@
   </section>
 
   <!-- 2. OBED -->
-  <div class="gate" data-opens="s-obed"></div>
-  <section id="obed" class="sec sec-obed">
+  <section id="obed" class="sec sec-obed" data-bg="#f4f1ea">
     <div class="obed-photo">
       <div class="anchor" data-anchor="plate"><div class="static orb-plate"></div></div>
     </div>
@@ -71,8 +73,11 @@
   </section>
 
   <!-- 3. VEČER -->
-  <div class="gate" data-opens="s-terasa"></div>
-  <section id="vecer" class="sec sec-vecer">
+  <section id="vecer" class="sec sec-vecer" data-bg="#241c17">
+    <div class="vecer-sky">
+      <div class="anchor" data-anchor="sun"><div class="static orb-sun"></div></div>
+      <div class="horizon"></div>
+    </div>
     <div class="vecer-text">
       <h2 class="h2">Večer s výhľadom na hrad</h2>
       <p class="lead">Z našej terasy vidno Nitriansky hrad. Rodinná oslava, večera vo dvojici alebo len pizza po práci.</p>
@@ -81,15 +86,14 @@
   </section>
 
   <!-- 4. NOC: čo bude v hotovom webe -->
-  <div class="gate" data-opens="s-izba"></div>
-  <section id="pripravujeme" class="sec sec-noc">
+  <section id="pripravujeme" class="sec sec-noc" data-bg="#16110e">
     <p class="kicker">V hotovom webe</p>
-    <h2 class="h3">Zostaňte do rána</h2>
+    <h2 class="h3">Od obeda až po raňajky</h2>
     <ul class="later">
-      <li><b>Izby</b><span>5 dvojlôžkových, 2 trojlôžkové a apartmán nad reštauráciou</span></li>
-      <li><b>Raňajky</b><span>V cene ubytovania</span></li>
       <li><b>Pizza z pece</b><span>Celý jedálny lístok, pizza 33 a 40 cm</span></li>
       <li><b>Donáška</b><span>Po Nitre za 1 €</span></li>
+      <li><b>Izby</b><span>5 dvojlôžkových, 2 trojlôžkové a apartmán nad reštauráciou</span></li>
+      <li><b>Raňajky</b><span>V cene ubytovania</span></li>
     </ul>
     <div class="contact">
       <p class="addr">Pizzeria Ristorante Toscana<br>Dolnozoborská 3335/70, Nitra</p>
