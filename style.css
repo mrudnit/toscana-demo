@@ -154,9 +154,9 @@ main { position: relative; z-index: 2; }
 
   .sec-rano { min-height: 100vh; padding: 140px var(--pad) 90px; }
   .rano-foto { height: auto; inset: 0; }
-  .rano-foto img { object-position: 50% 50%; }
+  .rano-foto img { object-position: 0% 50%; }
   .rano-foto::after { background: linear-gradient(90deg, rgba(13,7,5,.94) 0%, rgba(13,7,5,.7) 34%, transparent 62%), linear-gradient(rgba(13,7,5,.5), transparent 20%); }
-  .rano-text { max-width: 620px; }
+  .rano-text { max-width: min(620px, 46vw); }
   .logo img { height: 52px; }
   .h1 { font-size: clamp(64px, 6.6vw, 104px); }
   .rano-text .lead { font-size: 17px; }
