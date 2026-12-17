@@ -191,6 +191,16 @@ main { position: relative; z-index: 2; }
   .credit { margin-top: 80px; }
 }
 
+/* planšeta a malý notebook na šírku: oheň na celú plochu, text vľavo na tme ako na desktope */
+@media (max-width: 959px) and (min-aspect-ratio: 1/1) {
+  .rano-foto { height: auto; inset: 0; }
+  .rano-foto img { object-position: 70% 50%; }
+  .rano-foto::after { background: linear-gradient(90deg, rgba(13,7,5,.96) 0%, rgba(13,7,5,.86) 48%, transparent 80%), linear-gradient(rgba(13,7,5,.5), transparent 22%); }
+  .rano-text { max-width: min(440px, 58vw); }
+  .sec-rano .h1 { font-size: min(13.4vw, 10.5vh); }
+  .sec-rano { justify-content: flex-end; padding-top: 84px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
