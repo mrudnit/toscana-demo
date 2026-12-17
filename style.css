@@ -1,0 +1,170 @@
+/* Toscana Nitra, demo. Telefón je hlavná verzia, desktop od 960 px. */
+/* Písma z video-editor/assets/fonts (OFL), orezané na latinku a slovenčinu */
+@font-face { font-family: "Wix Display"; src: url(fonts/wix-display.woff) format("woff"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(fonts/manrope.woff) format("woff"); font-weight: 200 800; font-display: swap; }
+:root {
+  --muka: #F3F6F8;
+  --paradajka: #E0261B; /* červená z loga */
+  --modra: #16181D;   /* nadpisy: čierna */
+  --zelena: #1F8A3B;  /* zelená z loga */
+  --svetlo: #FFC24A;
+  --text: #16181D;
+  --mute: #56606b;
+  --head: "Wix Display", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Manrope", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --pad: 22px;
+  --bar: 68px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { font-family: var(--sans); color: var(--text); background: #ffffff; line-height: 1.45; overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* hlavička */
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); }
+.logo { font-family: var(--head); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; font-size: 24px; color: var(--modra); text-decoration: none; }
+.logo img { height: 46px; width: auto; }
+.nav { display: none; }
+.top-tel { font-weight: 600; font-size: 14px; text-decoration: none; }
+
+/* sekcie: pozadie dávajú farby dňa; s JS ich prelína body */
+.sec { position: relative; padding: 0 var(--pad); }
+.sec-rano { background: #ffffff; }
+.sec-obed { background: #f4f1ea; }
+.sec-vecer { background: #241c17; color: #fff; }
+.sec-noc { background: #16110e; color: #fff4e8; }
+.motion .sec { background: transparent; }
+main { position: relative; z-index: 2; }
+
+/* typografia */
+.h1, .h2, .h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.025em; line-height: 1.02; color: var(--modra); }
+.h1 { font-size: clamp(46px, 13.4vw, 104px); }
+.h1 em { font-style: normal; color: var(--paradajka); white-space: nowrap; }
+.h2 { font-size: clamp(44px, 12vw, 92px); }
+.h3 { font-size: clamp(32px, 8.5vw, 56px); }
+.sec-vecer .h2, .sec-noc .h3 { color: #fff; }
+.lead { font-size: 17px; max-width: 34em; margin-top: 18px; color: var(--mute); }
+.sec-vecer .lead { color: rgba(255,255,255,.82); }
+.motion .sec-vecer .h2, .motion .sec-vecer .lead { color: var(--vecer-ink, #fff); }
+.motion .sec-vecer .lead { opacity: .85; }
+
+/* tlačidlá */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 8px; background: var(--paradajka); color: #fff; font-weight: 500; font-size: 15px; letter-spacing: .01em; text-decoration: none; text-align: center; transition: background .2s; }
+.btn:hover { background: #c81f15; }
+.btn-soft { background: rgba(22,24,29,.06); color: var(--text); }
+.btn-soft:hover { background: rgba(22,24,29,.1); }
+.btn-light { background: rgba(255,255,255,.12); color: #fff; }
+.btn-light:hover { background: rgba(255,255,255,.2); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--svetlo); outline-offset: 3px; }
+
+/* kruh */
+.anchor { position: relative; border-radius: 50%; }
+.static { position: absolute; inset: 0; border-radius: 50%; }
+.motion .static { visibility: hidden; }
+.orb { display: none; }
+.motion .orb { display: block; position: fixed; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; z-index: 1; pointer-events: none; will-change: transform; transform-origin: 0 0; }
+.orb-layer { position: absolute; inset: 0; border-radius: 50%; }
+.orb-oven { background: #120c09 url(img/pec.jpg) center / cover; }
+.orb-plate { background: url(img/tanier.jpg) center / cover; }
+.orb-sun { background: radial-gradient(circle at 50% 50%, #fff2c4 0%, var(--svetlo) 45%, #f0892c 100%); }
+
+/* 1. ráno */
+.sec-rano { min-height: 100svh; padding-top: 72px; padding-bottom: calc(var(--bar) + 24px); display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.rano-dial { position: relative; width: min(340px, 86vw); aspect-ratio: 1; margin: 0 auto; }
+.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dial a { cursor: pointer; }
+.dial text { font-family: var(--sans); fill: var(--text); }
+.rano-dial .anchor { position: absolute; left: 22%; top: 22%; width: 56%; height: 56%; }
+.now { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--paradajka); }
+.rano-text .h1 { margin-top: 12px; }
+.rano-text .lead { font-size: 15px; margin-top: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+
+/* 2. obed */
+.sec-obed { padding-top: 40px; padding-bottom: 72px; }
+.obed-photo { display: flex; justify-content: flex-end; margin-right: calc(var(--pad) * -1); overflow-x: clip; }
+.obed-photo .anchor { width: min(300px, 76vw); aspect-ratio: 1; margin-right: -60px; }
+.sample { color: var(--zelena) !important; display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--paradajka); margin-top: 8px; }
+.obed-text .h2 { margin-top: 6px; }
+.soup { font-size: 14px; color: var(--mute); margin-top: 12px; }
+.menu { list-style: none; margin: 22px 0 14px; border-bottom: 1px solid #ddd6c8; }
+.menu li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid #ddd6c8; }
+.menu b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.menu small { display: block; font-size: 12.5px; color: var(--mute); margin-top: 3px; }
+.menu span { font-weight: 600; font-size: 16px; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { list-style: none; font-size: 13px; color: var(--mute); margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.obed-text .btn { width: 100%; }
+.insta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 28px; }
+.insta img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+
+/* 3. večer */
+.sec-vecer { padding-top: 60px; padding-bottom: 80px; overflow: hidden; }
+.vecer-sky { position: relative; height: 300px; }
+.vecer-sky .anchor { position: absolute; width: 170px; height: 170px; right: 18px; top: 70px; }
+.horizon { position: absolute; left: calc(var(--pad) * -1); right: calc(var(--pad) * -1); top: 200px; bottom: -400px; background: #241c17; border-top: 1px solid rgba(255,194,74,.45); z-index: 6; }
+.vecer-text { position: relative; z-index: 7; margin-top: -60px; }
+.vecer-text .btn { margin-top: 26px; width: 100%; }
+
+/* 4. noc: teplá tma, ako reštaurácia po zotmení */
+.sec-noc { padding-top: 72px; padding-bottom: calc(var(--bar) + 40px); }
+.kicker { font-size: 14px; color: rgba(255,236,214,.6); margin-bottom: 10px; }
+.sec-noc .h3 { font-size: clamp(30px, 8vw, 44px); color: #fff4e8; }
+.later { list-style: none; margin-top: 36px; display: grid; gap: 28px; }
+.later b { display: block; font-family: var(--head); font-weight: 500; font-size: 22px; color: #fff4e8; margin-bottom: 4px; }
+.later span { font-size: 15px; color: rgba(255,236,214,.62); }
+.contact { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,236,214,.12); font-size: 15px; color: rgba(255,236,214,.62); }
+.tels { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.tels a { color: #fff4e8; text-decoration: none; font-weight: 500; }
+.credit { margin-top: 48px; font-size: 11px; color: rgba(255,236,214,.35); }
+
+/* spodná lišta na telefóne */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(62px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); z-index: 30; display: grid; grid-template-columns: 1fr 1.25fr 1fr; background: rgba(255,255,255,.96); border-top: 1px solid rgba(22,24,29,.08); border-radius: 0; padding: 6px 8px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); gap: 6px; }
+.bar a { display: flex; align-items: center; justify-content: center; color: var(--text); font-weight: 500; font-size: 14px; text-decoration: none; border-radius: 8px; }
+.bar .bar-main { background: var(--paradajka); color: #fff; }
+
+/* ===== DESKTOP ===== */
+@media (min-width: 960px) {
+  :root { --pad: 56px; }
+  .top { padding: 30px var(--pad); }
+  .logo img { height: 60px; }
+  .nav { display: flex; gap: 34px; font-size: 14px; font-weight: 500; }
+  .nav a { text-decoration: none; }
+  .bar { display: none; }
+
+  .sec-rano { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-bottom: 60px; padding-top: 90px; }
+  .rano-text { order: -1; }
+  .rano-dial { width: min(540px, 38vw); margin-right: 60px; }
+  .h1 { font-size: clamp(64px, 6.6vw, 104px); }
+  .rano-text .lead { font-size: 17px; }
+  .actions { display: flex; gap: 14px; }
+
+  .sec-obed { display: grid; grid-template-columns: 5fr 7fr; gap: 60px; padding-top: 110px; padding-bottom: 120px; }
+  .obed-photo { justify-content: flex-start; align-items: flex-start; margin: 0 0 0 calc(var(--pad) * -1); }
+  .obed-photo .anchor { width: min(560px, 42vw); margin: 0 0 0 -90px; position: sticky; top: 120px; }
+  .obed-text { max-width: 720px; }
+  .menu b { font-size: 17px; }
+  .menu small { font-size: 13px; }
+  .menu span { font-size: 19px; }
+  .obed-text .btn { width: auto; }
+  .insta { width: 420px; }
+
+  .sec-vecer { display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 90vh; padding-top: 120px; padding-bottom: 120px; }
+  .vecer-text { order: -1; margin-top: 0; max-width: 560px; }
+  .vecer-text .btn { width: auto; }
+  .vecer-sky { position: static; height: 520px; }
+  .vecer-sky .anchor { width: 300px; height: 300px; right: 14%; top: 150px; }
+  .horizon { left: 0; right: 0; top: 390px; bottom: 0; }
+  .vecer-text { padding-bottom: 10px; }
+
+  .sec-noc { padding-top: 120px; padding-bottom: 60px; max-width: none; }
+  .sec-noc > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .later { grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+  .credit { margin-top: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
