@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c8202a">
+<title>Správa webu – Toscana</title>
+<link rel="icon" href="img/pec-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="sprava.css?v=3">
+</head>
+<body class="sprava">
+
+<header class="mhead">
+  <img class="logo" src="img/pec-logo.svg" width="44" height="44" alt="">
+  <h1 class="mid">Správa</h1>
+  <a class="s-web" href="./" target="_blank">Pozrieť web</a>
+</header>
+<p class="s-ukazka" hidden>Ukážka: zmeny zatiaľ vidno len v tomto prehliadači.</p>
+
+<form class="s-login" hidden>
+  <h2 class="mid">Prihlásenie</h2>
+  <label class="pole">E-mail<input type="email" name="email" autocomplete="username" required></label>
+  <label class="pole">Heslo<input type="password" name="heslo" autocomplete="current-password" required></label>
+  <p class="s-stav chyba" role="alert"></p>
+  <button class="btn btn-red" type="submit">Prihlásiť sa</button>
+</form>
+
+<nav class="s-hlavne" aria-label="Čo chcete zmeniť" hidden>
+  <button type="button" data-cast="obedy" aria-pressed="true">Obedy</button>
+  <button type="button" data-cast="hodiny" aria-pressed="false">Sviatky a hodiny</button>
+  <button type="button" data-cast="menu" aria-pressed="false">Jedlá a ceny</button>
+</nav>
+
+<form class="s-form" novalidate hidden>
+ <div data-panel="obedy">
+  <nav class="tabs s-dni" aria-label="Deň"></nav>
+
+  <section class="s-blok" aria-labelledby="s-den">
+    <h2 class="mid" id="s-den"></h2>
+    <label class="s-zatv"><input type="checkbox" id="zatv"> V tento deň nevaríme</label>
+
+    <div class="s-otv">
+      <label class="pole">Polievka<input id="polievka" autocomplete="off" placeholder="Napr. kulajda"></label>
+      <h3>Jedlá len na tento deň</h3>
+      <ul class="s-list" id="denne"></ul>
+      <div class="s-akcie">
+        <button type="button" class="s-plus" data-pre="denne">+ Pridať jedlo</button>
+        <button type="button" class="link" id="kopia" hidden></button>
+      </div>
+    </div>
+    <label class="pole s-dovod" hidden>Čo napísať hosťom<input id="dovod" placeholder="Napr. Nový rok. Zatvorené."></label>
+  </section>
+
+  <section class="s-blok s-stale" aria-labelledby="s-stale-h">
+    <h2 class="mid" id="s-stale-h">Každý deň rovnaké</h2>
+    <p>Tieto jedlá sa samy pridajú ku každému dňu.</p>
+    <ul class="s-list" id="stale"></ul>
+    <button type="button" class="s-plus" data-pre="stale">+ Pridať stále jedlo</button>
+  </section>
+
+ </div>
+
+ <div data-panel="hodiny" hidden>
+  <section class="s-blok">
+    <h2 class="mid">Sviatky a výnimky</h2>
+    <p>Deň, keď máte zatvorené alebo otvorené inak. Na webe sa oznam ukáže 10 dní vopred.</p>
+    <ul class="s-vyn" id="vynimky"></ul>
+    <button type="button" class="s-plus" id="pridat-den">+ Pridať deň</button>
+  </section>
+  <section class="s-blok s-stale">
+    <h2 class="mid">Bežné hodiny</h2>
+    <ul class="s-tyz" id="tyzden"></ul>
+  </section>
+ </div>
+
+ <div data-panel="menu" hidden>
+  <section class="s-blok">
+    <h2 class="mid">Jedlá a ceny</h2>
+    <label class="pole">Hľadať jedlo<input type="search" id="hladat" placeholder="Napr. carbonara" autocomplete="off"></label>
+    <label class="pole">Kategória<select id="kateg"></select></label>
+    <ul class="s-jedla" id="jedla"></ul>
+    <button type="button" class="s-plus" id="pridat-jedlo">+ Pridať jedlo</button>
+  </section>
+ </div>
+
+  <button type="button" class="link s-odhlas" hidden>Odhlásiť sa</button>
+  <div class="s-ulozit">
+    <p class="s-stav" role="status"></p>
+    <button class="btn btn-red" type="submit">Zverejniť</button>
+  </div>
+</form>
+
+<script src="config.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="sprava.js?v=2"></script>
+</body>
+</html>
