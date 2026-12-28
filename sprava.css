@@ -1,7 +1,7 @@
 /* Страница владельца: меню дня */
 .sprava { padding-bottom: 130px; }
 .s-web { color: inherit; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
-.s-ukazka { padding: 10px var(--pad); background: #ffe9b8; color: #4a2b00; font-size: 15px; font-weight: 600; }
+.s-ukazka { padding: 10px var(--pad); background: var(--red-dark); color: #fff; font-size: 15px; font-weight: 600; }
 .s-form { max-width: 720px; margin: 0 auto; padding: 0 var(--pad); }
 .s-dni { margin: 18px 0 6px; }
 .s-dni button { position: relative; min-height: 60px; }
@@ -16,20 +16,20 @@
 .s-list li { display: grid; grid-template-columns: 1fr 96px 44px; gap: 8px; align-items: start; }
 .s-list textarea, .s-list input, .sprava .pole input {
   width: 100%; min-height: 50px; padding: 12px 14px; border: 2px solid color-mix(in srgb, var(--red) 25%, #fff); border-radius: 12px;
-  background: #fff; color: #3a0a0d; font: 500 16px/1.4 "Wix", sans-serif; resize: none; field-sizing: content;
+  background: #fff; color: var(--red-dark); font: 500 16px/1.4 "Wix", sans-serif; resize: none; field-sizing: content;
 }
 .s-list .cena { position: relative; }
 .s-list .cena input { padding-right: 30px; text-align: right; font-weight: 700; }
-.s-list .cena::after { content: "€"; position: absolute; right: 12px; top: 14px; font-weight: 700; color: #3a0a0d; }
+.s-list .cena::after { content: "€"; position: absolute; right: 12px; top: 14px; font-weight: 700; color: var(--red-dark); }
 .s-list :is(textarea, input):focus, .sprava .pole input:focus { outline: none; border-color: var(--red); }
-.s-list .zle { border-color: #b00000; background: #fff0ef; }
+.s-list .zle { border-color: var(--red); background: #fff0ef; }
 .s-x { width: 44px; height: 50px; border: 0; border-radius: 12px; background: none; color: var(--red); font-size: 26px; cursor: pointer; }
 .s-akcie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .s-plus { min-height: 48px; margin-top: 12px; padding: 0 20px; border: 2px dashed var(--red); border-radius: 24px; background: none; color: var(--red); font: 700 16px "Wix", sans-serif; cursor: pointer; }
 .s-akcie .link { margin-top: 12px; min-height: 44px; }
 .s-ulozit { position: fixed; inset: auto 0 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -8px 20px -10px rgba(120, 0, 0, .4); }
 .s-stav { margin: 0; font-weight: 700; font-size: 15px; }
-.s-stav.chyba { color: #b00000; }
+.s-stav.chyba { color: var(--red); }
 .s-akcie .link { border: 0; background: none; padding: 0; color: var(--red); font: 700 16px "Wix", sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .s-ulozit .btn { border: 0; font: 700 17px "Wix", sans-serif; cursor: pointer; }
 .s-list textarea { overflow: hidden; }
@@ -43,17 +43,17 @@
 .s-dva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .s-dva > * { min-width: 0; }
 .s-prep { margin-top: 14px; } .s-prep button { background: color-mix(in srgb, var(--red) 8%, #fff); color: var(--red); } .s-prep [aria-pressed="true"] { background: var(--red); color: #fff; }
 .s-casy { display: flex; align-items: center; gap: 8px; font-weight: 700; } .s-vyn .s-casy { margin-top: 14px; }
-.s-casy input, .sprava select { min-height: 48px; padding: 0 12px; border: 2px solid color-mix(in srgb, var(--red) 25%, #fff); border-radius: 12px; background: #fff; color: #3a0a0d; font: 600 16px "Wix", sans-serif; }
+.s-casy input, .sprava select { min-height: 48px; padding: 0 12px; border: 2px solid color-mix(in srgb, var(--red) 25%, #fff); border-radius: 12px; background: #fff; color: var(--red-dark); font: 600 16px "Wix", sans-serif; }
 .sprava select { display: block; width: 100%; margin-top: 6px; }
-.sprava .pole input.zle, .s-casy .zle, .s-jedla .zle { border-color: #b00000; background: #fff0ef; }
+.sprava .pole input.zle, .s-casy .zle, .s-jedla .zle { border-color: var(--red); background: #fff0ef; }
 .s-zmaz { border: 0; background: none; padding: 0; margin-top: 8px; color: var(--red); font: 700 15px "Wix", sans-serif; text-decoration: underline; cursor: pointer; min-height: 44px; }
 .s-odhlas { border: 0; background: none; color: var(--red); font: 700 16px "Wix", sans-serif; text-decoration: underline; cursor: pointer; }
 .s-tyz { gap: 0; } .s-tyz li { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 64px; border-bottom: 1px solid color-mix(in srgb, var(--red) 20%, #fff); }
 .s-tyz label { display: flex; align-items: center; gap: 10px; font-weight: 700; min-height: 44px; } .s-tyz input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--red); }
 .s-jedla li { padding: 12px 0 8px; border-bottom: 1px solid color-mix(in srgb, var(--red) 25%, #fff); }
-.s-jedla textarea, .s-jedla .cena input { width: 100%; min-height: 50px; padding: 12px 14px; border: 2px solid color-mix(in srgb, var(--red) 25%, #fff); border-radius: 12px; background: #fff; color: #3a0a0d; font: 600 16px/1.4 "Wix", sans-serif; resize: none; overflow: hidden; }
+.s-jedla textarea, .s-jedla .cena input { width: 100%; min-height: 50px; padding: 12px 14px; border: 2px solid color-mix(in srgb, var(--red) 25%, #fff); border-radius: 12px; background: #fff; color: var(--red-dark); font: 600 16px/1.4 "Wix", sans-serif; resize: none; overflow: hidden; }
 .s-ceny { display: flex; gap: 10px; margin-top: 8px; } .s-ceny .cena { position: relative; width: 116px; } .s-ceny .cena input { text-align: right; padding-right: 32px; font-weight: 800; }
-.s-ceny small { display: block; font-weight: 700; margin-bottom: 3px; } .s-ceny .cena::after { content: "€"; position: absolute; right: 13px; bottom: 13px; color: #3a0a0d; font-weight: 700; }
+.s-ceny small { display: block; font-weight: 700; margin-bottom: 3px; } .s-ceny .cena::after { content: "€"; position: absolute; right: 13px; bottom: 13px; color: var(--red-dark); font-weight: 700; }
 .s-jedla .vyp :is(textarea, .s-ceny) { opacity: .45; }
 .s-jedla summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .sprava .btn:disabled { opacity: .5; }

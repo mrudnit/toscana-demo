@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzeria Ristorante Toscana", "alternateName": "Pensione Pizzeria Ristorante Toscana Nitra", "url": "https://mrudnit.github.io/toscana-demo/", "image": "https://mrudnit.github.io/toscana-demo/img/og.jpg", "logo": "https://mrudnit.github.io/toscana-demo/img/pec-logo.svg", "telephone": "+421902065265", "email": "info@pizzeriatoscana.sk", "servesCuisine": ["Italian", "Pizza"], "priceRange": "€€", "acceptsReservations": "True", "menu": "https://mrudnit.github.io/toscana-demo/menu.html", "foundingDate": "1993-08-08", "address": {"@type": "PostalAddress", "streetAddress": "Dolnozoborská 3335/70", "addressLocality": "Nitra", "postalCode": "949 01", "addressCountry": "SK"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.324436, "longitude": 18.090134}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Toscana+Dolnozoborsk%C3%A1+70+Nitra", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday"], "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00"}], "parentOrganization": {"@type": "Organization", "name": "TOSCANA NITRA s.r.o.", "taxID": "51482282"}}</script>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -140,6 +140,25 @@
   </div>
 </section>
 
+<!-- 4. ДОСТАВКА: красная зона -->
+<section class="donaska" id="donaska">
+  <h2 class="big">Nitra delivery €1</h2>
+  <div class="donaska-scena">
+    <video class="lazy-v raz" muted playsinline preload="none" poster="video/dom-noc.jpg?v=2" data-src="video/dom-noc.mp4?v=2" aria-label="Toscana house in the evening with delivery cars"></video>
+  </div>
+  <div class="donaska-grid">
+    <dl class="facts">
+      <div><dt>Delivery</dt><dd>daily 10:00 – 22:00</dd></div>
+      <div><dt>Orders</dt><dd>9:30 – 21:45</dd></div>
+      <div><dt>Payment</dt><dd>cash, card or meal vouchers. Tell us in advance if paying by card.</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn btn-white" href="https://toscana-nitra.mojaapka.sk/" rel="noopener">Order online</a>
+      <a class="link" href="tel:+421902065265">0902 065 265</a>
+    </div>
+  </div>
+</section>
+
 <!-- 2b. КАК ВОЗНИКАЕТ ПИЦЦА: этапы по прокрутке -->
 <section class="etapy" aria-labelledby="etapy-h">
   <div class="etapy-in">
@@ -159,25 +178,6 @@
       <li><b>Into the oven</b><span>The crust puffs up and chars. Done.</span></li>
     </ol>
     <div class="etapy-pas"></div>
-  </div>
-</section>
-
-<!-- 4. ДОСТАВКА: белый -->
-<section class="donaska" id="donaska">
-  <div class="donaska-scena">
-    <video class="lazy-v raz" muted playsinline preload="none" poster="video/dom-noc.jpg?v=2" data-src="video/dom-noc.mp4?v=2" aria-label="Toscana house in the evening with delivery cars"></video>
-    <h2 class="big">Nitra delivery €1</h2>
-  </div>
-  <div class="donaska-grid">
-    <dl class="facts">
-      <div><dt>Delivery</dt><dd>daily 10:00 – 22:00</dd></div>
-      <div><dt>Orders</dt><dd>9:30 – 21:45</dd></div>
-      <div><dt>Payment</dt><dd>cash, card or meal vouchers. Tell us in advance if paying by card.</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-red" href="https://toscana-nitra.mojaapka.sk/" rel="noopener">Order online</a>
-      <a class="link" href="tel:+421902065265">0902 065 265</a>
-    </div>
   </div>
 </section>
 
@@ -216,23 +216,6 @@
   </div>
 </section>
 
-<!-- 5a. НОМЕРА -->
-<section class="izby" id="izby">
-    <div class="fotky" tabindex="0" role="group" aria-label="Photos"><img src="img/izba.jpg" width="1350" height="900" alt="Twin room with lamps on" loading="lazy"><img src="img/izba-3.webp" width="1000" height="667" alt="Triple room" loading="lazy"><img src="img/izba-apartman.webp" width="1000" height="667" alt="Apartment bedroom" loading="lazy"><img src="img/izba-kupelna.webp" width="1000" height="667" alt="Apartment bathroom" loading="lazy"><img src="img/izba-recepcia.webp" width="1000" height="667" alt="Guesthouse reception" loading="lazy"></div>
-  <div>
-    <h2 class="big">Rooms</h2>
-    <p>Five double rooms, two triple rooms and an apartment. Air conditioning, shower, TV, minibar, Wi-Fi.</p>
-    <table class="price">
-      <caption>Room per night, breakfast included</caption>
-      <tr><th scope="row">Double</th><td>69 €</td></tr>
-      <tr><th scope="row">Triple</th><td>89 €</td></tr>
-    </table>
-    <p class="note">During trade fairs €89 and €119. City tax €2 per person per night.</p>
-    <p>Extra bed or cot on request, half board by arrangement. The centre is a 15-minute walk, the bus stop is right outside and Sihoť park is around the corner.</p>
-    <a class="btn btn-red" href="tel:+421905601085">Check availability</a>
-  </div>
-</section>
-
 <!-- 5c. 360° -->
 <section class="dnu" id="prehliadka" data-prog="view">
   <div class="p360" data-src1="https://www.google.com/maps/embed?pb=!4v1576096013366!6m8!1m7!1sCAoSLEFGMVFpcE5uRGhrWDVwR20xWnJUREJCYkE1Qm5mZGxiV1d0andpSS1mNWRh!2m2!1d48.32446101070877!2d18.09030556262337!3f264.1926712312979!4f-4.046512720350364!5f0.7820865974627469" data-src2="https://www.google.com/maps/embed?pb=!4v1576096385444!6m8!1m7!1sCAoSLEFGMVFpcE1OYnpoTnJBa09yRnl3bGpkV1o1aHZDeUdxblM0VlR0RFJDcTA5!2m2!1d48.32456468965351!2d18.09035089562917!3f160.3234470392529!4f-8.952759584075451!5f0.7820865974627469">
@@ -260,6 +243,23 @@
     <h2 class="big">Weddings &amp; parties</h2>
     <p>We set the whole hall in white: tablecloths, chair covers, flowers and a head table. Guests can stay the night in our guesthouse.</p>
     <div class="cta"><a class="btn btn-red" href="tel:+421376513333">Plan your party</a><a class="link" href="mailto:info@pizzeriatoscana.sk?subject=Oslava%20v%20Toscane">Send an email</a></div>
+  </div>
+</section>
+
+<!-- 5a. НОМЕРА -->
+<section class="izby" id="izby">
+    <div class="fotky" tabindex="0" role="group" aria-label="Photos"><img src="img/izba.jpg" width="1350" height="900" alt="Twin room with lamps on" loading="lazy"><img src="img/izba-3.webp" width="1000" height="667" alt="Triple room" loading="lazy"><img src="img/izba-apartman.webp" width="1000" height="667" alt="Apartment bedroom" loading="lazy"><img src="img/izba-kupelna.webp" width="1000" height="667" alt="Apartment bathroom" loading="lazy"><img src="img/izba-recepcia.webp" width="1000" height="667" alt="Guesthouse reception" loading="lazy"></div>
+  <div>
+    <h2 class="big">Rooms</h2>
+    <p>Five double rooms, two triple rooms and an apartment. Air conditioning, shower, TV, minibar, Wi-Fi.</p>
+    <table class="price">
+      <caption>Room per night, breakfast included</caption>
+      <tr><th scope="row">Double</th><td>69 €</td></tr>
+      <tr><th scope="row">Triple</th><td>89 €</td></tr>
+    </table>
+    <p class="note">During trade fairs €89 and €119. City tax €2 per person per night.</p>
+    <p>Extra bed or cot on request, half board by arrangement. The centre is a 15-minute walk, the bus stop is right outside and Sihoť park is around the corner.</p>
+    <a class="btn btn-red" href="tel:+421905601085">Check availability</a>
   </div>
 </section>
 

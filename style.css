@@ -273,7 +273,7 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 .mitems { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid currentColor; }
 .mitems li { display: flex; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .mi-t b { display: block; font-size: 18px; }
-.mi-t span { display: block; margin-top: 2px; font-size: 15px; color: #6a1a1f; }
+.mi-t span { display: block; margin-top: 2px; font-size: 15px; color: var(--red-dark); }
 .mi-t small { display: block; margin-top: 4px; font-size: 13px; opacity: .7; }
 .mi-p { display: grid; gap: 6px; justify-items: end; align-content: start; }
 .mi-c { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -503,3 +503,51 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 .ho-h { flex-wrap: wrap; } .ho-h small { white-space: nowrap; }
 .oznam:not([hidden]) + .hero { min-height: calc(100svh - var(--bar) - 46px); }
 @media (min-width: 960px) { .oznam:not([hidden]) + .hero { min-height: calc(100svh - 46px); } }
+
+/* ===== ПАСПОРТ ЦВЕТА (28. 12.) =====
+   Красный --red: еда и действие. Вишнёвый --red-dark: мелкие акценты и тень на фото. Белый: текст, листки, дом.
+   Других цветов в интерфейсе нет, они бывают только внутри фотографий.
+   Зоны: красный вход | белый обед | красная еда (пицца, доставка, этапы) | белый дом (история, терраса, зал, праздники, номера) | красный контакт.
+   Фото и видео всегда в рамке со скруглением 12px. */
+.pec { margin: 0; border-radius: 12px; overflow: hidden; }
+.pec::after { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--red-dark) 45%, transparent)); }
+
+.donaska { background: var(--red); color: var(--white); padding: 40px var(--pad) 72px; }
+.donaska-scena { margin-top: 26px; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--red-dark); }
+.donaska-scena::after { display: none; }
+.donaska-grid { margin: 30px 0 0; }
+
+.etapy { background: var(--red); color: var(--white); }
+.etapy::before { background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .42), transparent 46%); }
+
+.hist { background: var(--white); color: var(--red); }
+.hist .prep button, .izby .prep button { background: color-mix(in srgb, var(--red) 9%, #fff); color: var(--red); }
+.hist .prep [aria-pressed="true"] { background: var(--red); color: var(--white); }
+.hist-foto .znak { background: color-mix(in srgb, var(--red) 7%, #fff); }
+
+.terasa, .dnu { padding: 0 var(--pad); margin: 0; }
+.terasa-in, .dnu .p360 { height: min(80svh, 150vw); }
+.terasa-foto { clip-path: inset(calc(var(--o) * 9%) calc(var(--o) * 9%) round 12px); }
+.terasa-foto::after, .dnu .p360::after { background: linear-gradient(color-mix(in srgb, var(--red-dark) 12%, transparent) 30%, color-mix(in srgb, var(--red-dark) 92%, #000)); }
+.terasa-text, .dnu-text { left: 20px; right: 20px; bottom: 24px; z-index: 1; }
+.terasa-text .big, .dnu-text .big { font-size: clamp(42px, 11.6vw, 150px); }
+.dnu { margin-top: 24px; }
+.dnu .p360 { border-radius: 12px; background: var(--red-dark); }
+.dnu .p360 > img { filter: none; }
+.dnu .p360::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.dnu .p360:has(iframe)::after { display: none; }
+.dnu .p360-tabs { padding: 14px 0 0; }
+.oslavy { padding: 90px var(--pad) 0; }
+.oznam { background: var(--red-dark); color: var(--white); }
+@media (min-width: 960px) {
+  .donaska { padding: 40px var(--pad) 90px; }
+  .donaska-scena { aspect-ratio: 21 / 9; }
+  .etapy::before { background: radial-gradient(circle at 74% 50%, rgba(255, 255, 255, .42), transparent 42%); }
+  .terasa-text, .dnu-text { left: 44px; right: 44px; bottom: 40px; }
+  .terasa-text .big, .dnu-text .big { font-size: 8.4vw; }
+}
+.pec { margin: 0; }
+.pec + .big { margin-top: 26px; }
+.terasa-foto .vecer { filter: saturate(.35); }
+.donaska-scena video { filter: saturate(.8); }
+.mapa { filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
