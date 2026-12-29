@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c8202a">
+<title>Jedálny lístok – Pizzeria Toscana Nitra</title>
+<meta name="description" content="Celý jedálny lístok Pizzeria Toscana Nitra: pizza, cestoviny, rizoto, mäso, ryby, šaláty, dezerty a nápoje. Gramáže, alergény, ceny.">
+<link rel="preload" href="fonts/dela.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="img/pec-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pizzeria Toscana Nitra – od 1993">
+<meta property="og:description" content="Obed dnes, pizza z pece, donáška po Nitre za 1 €.">
+<meta property="og:image" content="https://mrudnit.github.io/toscana-demo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=27">
+</head>
+<body class="menu-page">
+<nav class="navrhy" aria-label="Návrhy webu"><a href="../">Všetky návrhy</a><a href="../cervena/" aria-current=page>1. Červená</a><a href="../listok/">2. Lístok</a><a href="../ohen/">3. Oheň</a></nav>
+
+<header class="mhead">
+  <a class="mhead-back" href="./"><img class="logo" src="img/pec-logo.svg" width="44" height="44" alt="Pizzeria Toscana, späť na úvod"></a>
+  <h1 class="mid">Jedálny lístok</h1>
+  <a class="tel" href="tel:+421902065265">0902 065 265</a>
+</header>
+
+<div class="mtools">
+  <nav class="mkat" aria-label="Kategórie"></nav>
+  <label class="mhladaj"><span class="sr">Hľadať v menu</span><input type="search" placeholder="Hľadať, napr. carbonara" autocomplete="off"></label>
+</div>
+
+<main class="mlist" aria-live="polite"></main>
+
+<section class="malerg">
+  <h2>Alergény</h2>
+  <p>Ak máte alergiu alebo intoleranciu, povedzte to pri objednávke.</p>
+  <ol>
+    <li>obilniny s lepkom</li><li>kôrovce</li><li>vajcia</li><li>ryby</li><li>arašidy</li><li>sója</li><li>mlieko</li>
+    <li>orechy</li><li>zeler</li><li>horčica</li><li>sezam</li><li>oxid siričitý</li><li>vlčí bôb</li><li>mäkkýše</li>
+  </ol>
+  <p class="note">Ceny a gramáže podľa jedálneho lístka na pizzeriatoscana.sk.</p>
+  <p class="note">TOSCANA NITRA s.r.o., Dolnozoborská 3335/70, 949 01 Nitra. IČO 51482282.</p>
+</section>
+
+<div class="kosik" hidden>
+  <button class="kosik-btn" type="button" aria-haspopup="dialog"><span><b class="k-n">0</b> v objednávke</span><b class="k-sum">0,00 €</b><span class="k-go">Dokončiť</span></button>
+</div>
+
+<dialog class="obj" aria-labelledby="obj-h">
+  <form method="dialog" class="obj-in">
+    <div class="obj-head"><h2 id="obj-h" class="mid">Objednávka</h2><button class="x" value="zavriet" aria-label="Zavrieť">&times;</button></div>
+    <ul class="obj-list"></ul>
+    <p class="obj-sum"></p>
+    <label class="pole">Adresa donášky<input name="adresa" autocomplete="street-address" placeholder="Ulica a číslo, Nitra"></label>
+    <fieldset class="platba"><legend>Platba</legend>
+      <label><input type="radio" name="platba" value="hotovosť" checked> Hotovosť</label>
+      <label><input type="radio" name="platba" value="karta"> Karta</label>
+      <label><input type="radio" name="platba" value="stravné lístky"> Stravné lístky</label>
+    </fieldset>
+    <label class="pole">Poznámka<input name="pozn" placeholder="Napr. bez cibule, zvonček nefunguje"></label>
+    <p class="obj-stav"></p>
+    <div class="cta">
+      <a class="btn btn-red obj-sms" href="#">Poslať SMS</a>
+      <a class="btn btn-ghost" href="tel:+421902065265">Zavolať</a>
+      <button class="link obj-copy" type="button">Skopírovať text</button>
+    </div>
+    <p class="note">SMS sa otvorí v telefóne s hotovým textom, stačí odoslať na 0902 065 265.</p>
+  </form>
+</dialog>
+
+<nav class="bar" aria-label="Rýchle akcie">
+  <a href="./#obed">Obed</a>
+  <a class="bar-call" href="tel:+421902065265">Zavolať</a>
+  <a href="./#izby">Izby</a>
+</nav>
+
+<script src="config.js?v=3"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=19"></script>
+<script src="menu.js?v=3"></script>
+</body>
+</html>

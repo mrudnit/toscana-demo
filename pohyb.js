@@ -60,7 +60,8 @@
     const ot = toc.map(im => im.closest('header, section').offsetTop);
     sek.forEach((s, i) => {
       const t = rs[i].top + posun, v = rs[i].height;
-      const p = obm(s.pin ? (vh * .35 - t) / Math.max(1, v - vh * .65) : (vh - t) / (vh + v));
+      const z = s.el === hist ? .85 : .35;   /* история начинается раньше, чтобы не было пустого экрана с нулём */
+      const p = obm(s.pin ? (vh * z - t) / Math.max(1, v - vh * (1 - z)) : (vh - t) / (vh + v));
       if (Math.abs(p - s.p) < .0004) return; s.p = p; s.el.style.setProperty('--p', p.toFixed(4));
       if (s.el === hist) historia(p);
       if (s.el === ter) terP = p;

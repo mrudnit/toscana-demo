@@ -298,5 +298,5 @@
   const raz = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !still) { nacitaj(e.target); if (!e.target.ended) e.target.play().catch(() => {}); }
   }), { threshold: .6 });
-  document.querySelectorAll('.lazy-v').forEach(v => { io.observe(v); if (v.classList.contains('raz')) raz.observe(v); });
+  document.querySelectorAll('.lazy-v').forEach(v => { v.addEventListener('playing', () => v.classList.add('hra'), { once: true }); io.observe(v); if (v.classList.contains('raz')) raz.observe(v); });
 })();

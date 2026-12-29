@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Toscana Nitra: tri návrhy webu</title>
+<link rel="icon" href="cervena/img/pec-logo.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Wix"; src: url(cervena/fonts/wix.woff) format("woff"); font-weight: 400 800; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 500 18px/1.45 "Wix", system-ui, sans-serif; color: #222; background: #fff; padding: clamp(24px, 5vw, 64px); }
+header { display: grid; gap: 14px; margin-bottom: clamp(36px, 6vw, 72px); }
+header img { width: 52px; height: 52px; }
+h1 { font-size: clamp(34px, 6vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+p { max-width: 56ch; }
+.navrh { display: grid; gap: 22px; padding: 0 0 clamp(48px, 7vw, 96px); }
+.navrh h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+.navrh h2 + p { margin-top: 12px; }
+.obr { position: relative; display: block; padding-right: 8%; padding-bottom: 5%; }
+.obr img { display: block; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+.obr img:first-child { width: 100%; }
+.obr img:last-child { position: absolute; right: 0; bottom: 0; width: 21%; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(0, 0, 0, .3); }
+.otvor { display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 24px; border-radius: 8px; background: #222; color: #fff; font-weight: 700; text-decoration: none; }
+a:focus-visible { outline: 3px solid #c8202a; outline-offset: 4px; }
+@media (min-width: 960px) { .navrh { grid-template-columns: 7fr 4fr; gap: 5vw; align-items: center; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="cervena/img/pec-logo.svg" alt="Toscana">
+  <h1>Tri návrhy webu</h1>
+  <p>Obsah, ceny aj obedy sú všade rovnaké. Líši sa len vzhľad. Otvorte si každý aj v telefóne a povedzte nám číslo.</p>
+</header>
+<main>
+  <section class="navrh"><a class="obr" href="cervena/" tabindex="-1" aria-hidden="true"><img src="nahlady/cervena-d.jpg" width="1280" height="752" alt=""><img src="nahlady/cervena-m.jpg" width="390" height="730" alt="" loading="lazy"></a>
+    <div><h2>1. Červená</h2><p>Výrazný plagát v červenej z vášho loga. Najprv meno a pizza, obed hneď pod nimi.</p><a class="otvor" href="cervena/">Otvoriť návrh 1</a></div></section>
+  <section class="navrh"><a class="obr" href="listok/" tabindex="-1" aria-hidden="true"><img src="nahlady/listok-d.jpg" width="1280" height="752" alt=""><img src="nahlady/listok-m.jpg" width="390" height="730" alt="" loading="lazy"></a>
+    <div><h2>2. Lístok</h2><p>Biely a prehľadný ako jedálny lístok. Prvé, čo hosť uvidí, je obed s cenami.</p><a class="otvor" href="listok/">Otvoriť návrh 2</a></div></section>
+  <section class="navrh"><a class="obr" href="ohen/" tabindex="-1" aria-hidden="true"><img src="nahlady/ohen-d.jpg" width="1280" height="752" alt=""><img src="nahlady/ohen-m.jpg" width="390" height="730" alt="" loading="lazy"></a>
+    <div><h2>3. Oheň</h2><p>Tmavý a večerný. Otvára ho oheň v peci a rok, odkedy pečiete.</p><a class="otvor" href="ohen/">Otvoriť návrh 3</a></div></section>
+</main>
+</body>
+</html>

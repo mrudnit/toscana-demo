@@ -456,9 +456,14 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 /* ===== ЦВЕТА (28. 12.): красный --red, вишнёвый --red-dark, белый. Других в интерфейсе нет =====
    Фото на всю ширину всегда выходят из красного или вишнёвого, без синих и чёрных плашек */
 .pec::after { background: linear-gradient(var(--red), transparent 32%, transparent 48%, var(--red)); }
-.donaska-scena { background: var(--red); }
-.donaska-scena video { filter: saturate(.7); transform: scale(calc(1.2 - var(--p, .5) * .2)); }
-.donaska-scena::after { inset: 0; background: linear-gradient(var(--red) 6%, color-mix(in srgb, var(--red) 72%, transparent) 26%, transparent 58%); }
+.donaska-scena { background: var(--red-dark); }
+.donaska-obraz { position: absolute; inset: 0; transform: scale(calc(1.2 - var(--p, .5) * .2)); }
+/* fotka stojí hneď, video sa objaví až keď naozaj hrá */
+.donaska-obraz img, .donaska-obraz video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
+.donaska-obraz video { opacity: 0; transition: opacity .3s; }
+.donaska-obraz video.hra { opacity: 1; }
+@media (min-width: 960px) { .donaska-obraz img, .donaska-obraz video { object-position: 50% 78%; } }
+.donaska-scena::after { inset: 0 0 50%; background: linear-gradient(color-mix(in srgb, var(--red-dark) 62%, transparent), transparent); }
 .dnu .p360 { background: var(--red-dark); }
 .dnu .p360 > img { filter: none; }
 .dnu .p360::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--red-dark) 25%, transparent) 20%, color-mix(in srgb, var(--red-dark) 94%, #000)); }
@@ -515,7 +520,6 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 .terasa-foto .vecer { filter: saturate(.15) brightness(1.35); }
 .terasa-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red-dark); opacity: calc(clamp(0, calc((var(--p, 0) - .55) * 4), 1) * .28); }
 .terasa-foto::after { z-index: 1; }
-.donaska-scena video { filter: saturate(.45); }
 
 /* Загрузка: пока не готово, стоит чистый красный экран, потом одно движение. Дальше только прокрутка */
 .brand, .hero-lead, .hero-cta { transition: opacity .5s; }
