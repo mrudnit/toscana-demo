@@ -1,89 +1,76 @@
-/* Návrh 2: pohyb z verzie 27. 12. */
+/* Návrh 2: všetko ide za prstom. Nič sa nespúšťa samo, pri posúvaní späť sa všetko vráti */
 (() => {
-  /* Движение главной. Сцены играют один раз сами и слушаются нажатия, прокрутку не держат.
-     При «меньше движения» всё сразу в готовом виде, кнопки работают */
-  const EN = document.documentElement.lang === 'en', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  if (!still) document.documentElement.classList.add('pohyb');
-  /* раз, когда блок на экране */
-  const raz = (el, fn, threshold = .5) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
+  const obm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), usek = (p, a, b) => obm((p - a) / (b - a));
 
-  /* 1. Этапы пиццы: 5 шагов по 0,9 с, полоски можно нажать */
-  const et = $('.etapy'), imgs = $$('.etapy-img img', et), kroky = $$('.etapy-kroky li', et), pas = $('.etapy-pas', et);
-  let etT;
-  const etapa = k => {
-    et.style.setProperty('--k', k);
-    [imgs, kroky].forEach(a => a.forEach((x, i) => x.classList.toggle('on', i === k)));
-    $$('button', pas).forEach((b, i) => { b.classList.toggle('bolo', i <= k); b.setAttribute('aria-pressed', i === k); });
-    et.classList.toggle('hori', k === imgs.length - 1);
-  };
-  pas.append(...kroky.map((li, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', $('b', li).textContent);
-    b.onclick = () => { clearInterval(etT); etapa(i); }; return b;
-  }));
-  if (still) etapa(imgs.length - 1);
-  else { etapa(0); raz(et, () => { let k = 0; etT = setInterval(() => { etapa(++k); if (k >= imgs.length - 1) clearInterval(etT); }, 900); }); }
-
-  /* 2. История: годы крутятся сами, кнопки 1993 / 2012 / сегодня */
-  const hist = $('.hist'), cisla = $$('.hist-rok i'), hl = $$('.hist-line li'), hf = $$('.hist-foto img'), hp0 = $('.hist-prep');
-  const ROKY = [1993, 2012, new Date().getFullYear()];
-  let rok = 1993, beh = 0, hT;
-  const pisRok = r => String(r).split('').forEach((c, i) => { cisla[i].textContent = c; });
-  const doba = (k, hned) => {
-    [hl, hf].forEach(a => a.forEach((x, i) => x.classList.toggle('on', i === k)));
-    $$('button', hp0).forEach((b, i) => b.setAttribute('aria-pressed', i === k));
-    cancelAnimationFrame(beh);
-    const od = rok, ciel = ROKY[k];
-    if (hned || still) { rok = ciel; return pisRok(rok); }
-    const t0 = performance.now(), krok = t => {
-      const p = Math.min(1, Math.max(0, (t - t0) / 700)); rok = Math.round(od + (ciel - od) * (1 - (1 - p) ** 3)); pisRok(rok);
-      if (p < 1) beh = requestAnimationFrame(krok);
-    };
-    beh = requestAnimationFrame(krok);
-  };
-  hp0.append(...hl.map((li, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = i ? $('b', li).textContent : '1993';
-    b.onclick = () => { clearTimeout(hT); doba(i); }; return b;
-  }));
-  doba(0, true);
-  if (!still) raz(hist, () => { hT = setTimeout(() => { doba(1); hT = setTimeout(() => doba(2), 2200); }, 1000); });
-
-  /* 3. Терраса: день / вечер */
-  const ter = $('.terasa'), tb = $$('.terasa-prep button'); let tT;
-  const cas = v => { ter.classList.toggle('je-vecer', !!v); tb.forEach((b, i) => b.setAttribute('aria-pressed', i === v)); };
-  tb.forEach((b, i) => { b.onclick = () => { clearTimeout(tT); cas(i); }; });
-  if (!still) raz(ter, () => { tT = setTimeout(() => cas(1), 2400); }, .6);
-
-  /* 4. Первый экран показываем, когда готовы шрифт и меню, но не дольше 1,5 с */
   Promise.race([Promise.allSettled([document.fonts.load('800 40px Wix'), window.toscanaReady]), new Promise(r => setTimeout(r, 1500))])
-    .then(() => document.documentElement.classList.remove('nacitava'));
-  if (still) return;
+    .then(() => root.classList.remove('nacitava'));
 
-  /* 5. Заголовки поднимаются из-под строки */
-  $$('main h2:not(.sr)').forEach(h => {
-    let n = 0;
+  /* 1. Päť krokov pizze. p = 0..1 */
+  const et = $('.etapy'), imgs = $$('.etapy-img img', et), kroky = $$('.etapy-kroky li', et), pas = $('.etapy-pas', et), N = imgs.length - 1;
+  const etapy = p => {
+    const k = usek(p, .04, .9) * N, n = Math.round(k);
+    et.style.setProperty('--k', k.toFixed(3)); et.style.setProperty('--h', usek(k, N - .75, N - .1).toFixed(3));
+    imgs.forEach((im, i) => {
+      const q = i ? usek(k, i - .75, i - .2) : 1;
+      im.style.opacity = i < N - 1 && k > i + 1 ? 0 : q;                  /* hotové vrstvy pod novou už netreba */
+      im.style.transform = `scale(${(i === 1 ? .5 + q * .5 : .94 + q * .06).toFixed(3)})`;   /* cesto sa naozaj naťahuje */
+    });
+    kroky.forEach((li, i) => li.classList.toggle('on', i === n));
+    $$('button', pas).forEach((b, i) => { b.style.setProperty('--b', obm(k - i + 1).toFixed(3)); b.setAttribute('aria-pressed', i === n); });
+  };
+
+  /* 2. Roky 1993, 2012, dnes */
+  const hist = $('.hist'), cisla = $$('.hist-rok i'), hl = $$('.hist-line li'), hf = $$('.hist-foto img'), hp = $('.hist-prep'), TERAZ = new Date().getFullYear();
+  const roky = p => {
+    const a = usek(p, .08, .42), b = usek(p, .56, .9), k = b > .5 ? 2 : a > .5 ? 1 : 0;
+    String(Math.round(1993 + 19 * a + (TERAZ - 2012) * b)).split('').forEach((c, i) => { if (cisla[i].textContent !== c) cisla[i].textContent = c; });
+    [1, a, b].forEach((q, i) => { hf[i].style.clipPath = `inset(${((1 - q) * 100).toFixed(1)}% 0 0 0 round 6px)`; });
+    hl.forEach((l, i) => l.classList.toggle('on', i === k)); $$('button', hp).forEach((x, i) => x.setAttribute('aria-pressed', i === k));
+  };
+
+  /* 3. Terasa: deň prejde do večera */
+  const ter = $('.terasa'), tb = $$('.terasa-prep button');
+  const terasa = p => {
+    const v = usek(p, .3, .75); ter.style.setProperty('--v', v.toFixed(3));
+    tb.forEach((b, i) => b.setAttribute('aria-pressed', i === +(v > .5)));
+  };
+
+  /* Tlačidlá posunú stránku na správne miesto scény */
+  const sceny = [[et, etapy, '.etapy-in'], [hist, roky, '.hist-in'], [ter, terasa, '.terasa-in']].map(([el, fn, v]) => ({ el, fn, v: $(v, el), p: -1 }));
+  const chod = (s, p) => still ? s.fn(p) : scrollTo({ top: s.el.getBoundingClientRect().top + scrollY + p * (s.el.offsetHeight - s.v.offsetHeight), behavior: 'smooth' });
+  pas.append(...kroky.map((li, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', $('b', li).textContent); b.onclick = () => chod(sceny[0], .04 + .86 * i / N); return b; }));
+  hp.append(...hl.map((li, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i ? $('b', li).textContent : '1993'; b.onclick = () => chod(sceny[1], [0, .48, .95][i]); return b; }));
+  tb.forEach((b, i) => { b.onclick = () => chod(sceny[2], [.05, .9][i]); });
+
+  if (still) { etapy(1); roky(1); terasa(0); return; }
+
+  /* 4. Nadpisy po slovách, tiež podľa posúvania */
+  const slova = $$('main h2:not(.sr)').map(h => {
+    const w = [];
     h.replaceChildren(...[...h.childNodes].flatMap(u => u.nodeType !== 3 ? [u] : u.textContent.split(/( +)/).filter(Boolean).map(t => {
       if (!t.trim()) return t;
-      const o = document.createElement('span'), i = document.createElement('span');
-      o.className = 'sl'; i.textContent = t; i.style.transitionDelay = n++ * 50 + 'ms'; o.append(i); return o;
+      const o = document.createElement('span'), i = document.createElement('span'); o.className = 'sl'; i.textContent = t; w.push(i); o.append(i); return o;
     })));
-    h.classList.add('slova'); raz(h, () => h.classList.add('tu'), 0);
+    return { h, w };
   });
 
-  /* 6. На компьютере пицца меняется при наведении на строку */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.list-red li').forEach(li => {
-    let t; li.addEventListener('pointerenter', () => { t = setTimeout(() => $('.pick', li).click(), 140); });
-    li.addEventListener('pointerleave', () => clearTimeout(t));
-  });
-
-  /* 7. Прокрутка: раскрытие террасы, сдвиг зала, вращение пицц */
-  const sek = $$('[data-prog]'), toc = [$('.kotuc img')];
-  let caka = false;
+  /* 5. Jeden výpočet pre celú stránku, jemne dobieha prst alebo koliesko */
+  const vid = $$('[data-prog]').filter(e => e !== ter), kotuc = $('.kotuc img');
+  let y = scrollY, bezi = false, zivy = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { zivy = true; }, { passive: true, once: true }));
   const kresli = () => {
-    caka = false; const vh = innerHeight;
-    sek.forEach(s => { const r = s.getBoundingClientRect(); if (r.bottom > -vh && r.top < vh * 2) s.style.setProperty('--p', Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))).toFixed(4)); });
-    toc.forEach(im => { im.style.transform = `rotate(${(scrollY - im.closest('header, section').offsetTop) * .12}deg)`; });
+    const vh = innerHeight, d = scrollY - y; y = !zivy || Math.abs(d) < .5 || Math.abs(d) > vh * 1.5 ? scrollY : y + d * .25;
+    const pos = scrollY - y;
+    const rs = sceny.map(s => [s.el.getBoundingClientRect(), s.v.offsetHeight]), rv = vid.map(e => e.getBoundingClientRect()), rh = slova.map(s => s.h.getBoundingClientRect().top + pos), rk = kotuc.closest('section').getBoundingClientRect().top + pos;
+    sceny.forEach((s, i) => { const p = obm(-(rs[i][0].top + pos) / Math.max(1, rs[i][0].height - rs[i][1])); if (Math.abs(p - s.p) > .0004) { s.p = p; s.fn(p); } });
+    ter.style.setProperty('--p', obm((vh - rs[2][0].top - pos) / (vh * 2)).toFixed(4));
+    vid.forEach((e, i) => e.style.setProperty('--p', obm((vh - rv[i].top - pos) / (vh + rv[i].height)).toFixed(4)));
+    slova.forEach((s, i) => { const t = (vh * .99 - rh[i]) / (vh * .26); s.w.forEach((w, k) => { const q = 1 - obm(t - k * .14); w.style.transform = q ? `translateY(${(q * 125).toFixed(1)}%) rotate(${(q * 5).toFixed(2)}deg)` : 'none'; }); });
+    kotuc.style.transform = `rotate(${(-rk * .14).toFixed(1)}deg)`;
+    if (y !== scrollY) requestAnimationFrame(kresli); else bezi = false;
   };
-  const ziadaj = () => { if (!caka) { caka = true; requestAnimationFrame(kresli); } };
-  addEventListener('scroll', ziadaj, { passive: true }); addEventListener('resize', ziadaj); kresli();
+  const ziadaj = () => { if (!bezi) { bezi = true; requestAnimationFrame(kresli); } };
+  addEventListener('scroll', ziadaj, { passive: true }); addEventListener('resize', ziadaj); addEventListener('load', ziadaj); kresli();
 })();

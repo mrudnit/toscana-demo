@@ -513,8 +513,6 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 }
 
 /* pohyb z 27. 12.: nadpisy, etapy pizze, roky, terasa */
-.sl > span { transform: translateY(125%) rotate(5deg); transition: transform .5s cubic-bezier(.2, .85, .2, 1); }
-html:not(.pohyb) .sl > span, .slova.tu .sl > span { transform: none; }
 .etapy { padding: 72px var(--pad); position: relative; isolation: isolate; overflow: hidden; transition: color .5s; }
 .etapy::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #ffb03a, #e8481c 38%, var(--red) 75%); opacity: 0; transition: opacity .7s; }
 .etapy.hori { color: var(--white); } .etapy.hori::before { opacity: 1; }
@@ -586,6 +584,27 @@ html:not(.pohyb) .sl > span, .slova.tu .sl > span { transform: none; }
 .hist-rok i { width: .64em; }
 .hist-rok { letter-spacing: -.03em; }
 @media (min-width: 960px) { .hist-rok { font-size: 17vw; } }
+
+/* ===== Scény idú za prstom: obraz stojí, posúvanie ho mení ===== */
+.etapy { padding: 0; overflow: visible; }
+.etapy::before { display: none; }
+.etapy-in { position: relative; isolation: isolate; padding: 40px var(--pad); color: color-mix(in srgb, #fff calc(var(--h, 0) * 100%), var(--ink)); align-content: center; }
+.etapy-in::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--h, 0); background: radial-gradient(circle at 50% 45%, #e8481c, #c8202a 60%); }
+.etapy-img { transition: none; } .etapy-img img { transition: none; }
+.etapy-pas button::before { opacity: 1; background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--b, 0) * 100%) 100% no-repeat, color-mix(in srgb, currentColor 22%, transparent); }
+.hist { padding: 0; }
+.hist-in { padding: 40px var(--pad); align-content: center; }
+.hist-foto img { transition: none; } .hist-foto img:nth-child(2) { z-index: 1; } .hist-foto img:nth-child(3) { z-index: 2; }
+.terasa-foto .vecer { transition: none; opacity: var(--v, 0); }
+.terasa-in { height: calc(100svh - var(--bar)); }
+.pohyb :is(.etapy-in, .hist-in, .terasa-in) { position: sticky; top: 0; height: calc(100svh - var(--bar)); }
+.pohyb .etapy { height: 290svh; } .pohyb .hist { height: 230svh; } .pohyb .terasa { height: 180svh; }
+@media (min-width: 960px) {
+  .etapy-in::before { background: radial-gradient(circle at 74% 50%, #e8481c, #c8202a 60%); }
+  .etapy-in { padding: 60px var(--pad); align-content: stretch; }
+  .hist-in { grid-template-rows: auto auto auto; }
+  .terasa-in, .pohyb :is(.etapy-in, .hist-in, .terasa-in) { height: 100svh; }
+}
 
 /* prepínač návrhov, vo finálnom webe nebude */
 .navrhy { display: flex; align-items: center; gap: 4px; padding: 6px var(--pad); background: #fff; color: #1c1c1c; font: 600 14px/1 system-ui, sans-serif; overflow-x: auto; }
