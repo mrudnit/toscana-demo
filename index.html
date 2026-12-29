@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzeria Ristorante Toscana", "alternateName": "Pensione Pizzeria Ristorante Toscana Nitra", "url": "https://mrudnit.github.io/toscana-demo/", "image": "https://mrudnit.github.io/toscana-demo/img/og.jpg", "logo": "https://mrudnit.github.io/toscana-demo/img/pec-logo.svg", "telephone": "+421902065265", "email": "info@pizzeriatoscana.sk", "servesCuisine": ["Italian", "Pizza"], "priceRange": "€€", "acceptsReservations": "True", "menu": "https://mrudnit.github.io/toscana-demo/menu.html", "foundingDate": "1993-08-08", "address": {"@type": "PostalAddress", "streetAddress": "Dolnozoborská 3335/70", "addressLocality": "Nitra", "postalCode": "949 01", "addressCountry": "SK"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.324436, "longitude": 18.090134}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Toscana+Dolnozoborsk%C3%A1+70+Nitra", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday"], "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00"}], "parentOrganization": {"@type": "Organization", "name": "TOSCANA NITRA s.r.o.", "taxID": "51482282"}}</script>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
 <main>
 
 <!-- 2. ОБЕД: белый лист -->
-<section class="obed" id="obed">
+<section class="obed" id="obed" data-prog="view">
   <figure class="obed-foto">
     <img class="on" src="img/obed-7.jpg" width="588" height="640" alt="Lazane s hrachovou polievkou na obed" loading="lazy">
     <img src="img/obed-2.jpg" width="588" height="640" alt="" loading="lazy">
@@ -140,11 +140,11 @@
   </div>
 </section>
 
-<!-- 4. ДОСТАВКА: красная зона -->
+<!-- 4. ДОСТАВКА: белый -->
 <section class="donaska" id="donaska">
-  <h2 class="big">Po Nitre za 1&nbsp;€</h2>
-  <div class="donaska-scena">
+  <div class="donaska-scena" data-prog="view">
     <video class="lazy-v raz" muted playsinline preload="none" poster="video/dom-noc.jpg?v=2" data-src="video/dom-noc.mp4?v=2" aria-label="Dom Toscana večer, pred ním autá donášky"></video>
+    <h2 class="big">Po Nitre za 1&nbsp;€</h2>
   </div>
   <div class="donaska-grid">
     <dl class="facts">
@@ -153,66 +153,63 @@
       <div><dt>Platba</dt><dd>kartou aj stravnými lístkami. Kartu pri donáške povedzte vopred.</dd></div>
     </dl>
     <div class="cta">
-      <a class="btn btn-white" href="https://toscana-nitra.mojaapka.sk/" rel="noopener">Objednať online</a>
+      <a class="btn btn-red" href="https://toscana-nitra.mojaapka.sk/" rel="noopener">Objednať online</a>
       <a class="link" href="tel:+421902065265">0902 065 265</a>
     </div>
   </div>
 </section>
 
-<!-- 2b. КАК ВОЗНИКАЕТ ПИЦЦА: этапы по прокрутке -->
-<section class="etapy" aria-labelledby="etapy-h">
-  <div class="etapy-in">
-    <h2 class="mid" id="etapy-h">Ako vzniká pizza</h2>
-    <div class="etapy-img" aria-hidden="true">
-      <img class="on" src="img/etapy/1-gula.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/etapy/2-cesto.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/etapy/3-paradajky.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/etapy/4-mozzarella.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/p/margherita.webp" width="900" height="900" alt="" loading="lazy">
-    </div>
-    <ol class="etapy-kroky">
-      <li class="on"><b>Guľa cesta</b><span>Každá pizza začína tu.</span></li>
-      <li><b>Natiahnuť</b><span>Cesto roztiahneme na tenkú placku.</span></li>
-      <li><b>Paradajky</b><span>Omáčka až po okraj.</span></li>
-      <li><b>Mozzarella a bazalka</b><span>Syr natrhaný, bazalka čerstvá.</span></li>
-      <li><b>Do pece</b><span>Okraj sa nafúkne a opečie. Hotovo.</span></li>
-    </ol>
-    <div class="etapy-pas"></div>
-  </div>
-</section>
-
 <!-- 4b. ИСТОРИЯ -->
-<section class="hist" aria-labelledby="hist-h">
+<section class="hist" aria-labelledby="hist-h" data-prog="pin">
   <div class="hist-in">
-    <h2 class="sr" id="hist-h">Od 1993</h2>
-    <div class="hist-rok" aria-hidden="true"><i>1</i><i>9</i><i>9</i><i>3</i></div>
-    <div class="hist-foto" aria-hidden="true">
-      <img class="znak on" src="img/pec-logo.svg" width="300" height="300" alt="">
+    <div class="hist-bg" aria-hidden="true">
       <img src="img/dom-den.webp" width="1350" height="900" alt="" loading="lazy">
       <img src="img/hala.jpg" width="1350" height="900" alt="" loading="lazy">
     </div>
-    <div class="prep hist-prep"></div>
+    <h2 class="sr" id="hist-h">Od 1993</h2>
+    <div class="hist-vek" aria-hidden="true"><b>33</b><span>rokov</span></div>
+    <div class="hist-meria" aria-hidden="true">
+      <div class="hist-pizza"><img src="img/p/margherita.webp" width="900" height="900" alt="" loading="lazy"></div>
+      <div class="hist-meter"><i></i><em></em></div>
+      <div class="hist-roky"><span>1993</span><span>2012</span><span>Dnes</span></div>
+    </div>
     <ol class="hist-line">
-      <li class="on"><b>8. 8. 1993</b><p>Prvá prevádzka na Zobori. Najstaršia talianska pizzeria v Nitre.</p></li>
+      <li><b>8. 8. 1993</b><p>Prvá prevádzka na Zobori. Najstaršia talianska pizzeria v Nitre.</p></li>
       <li><b>2012</b><p>Vlastný dom na Dolnozoborskej, oproti Zoborskej škole. Reštaurácia, terasa a penzión pod jednou strechou.</p></li>
-      <li><b>Dnes</b><p>Pizza z pece, cestoviny, denné obedy a donáška po celej Nitre.</p></li>
+      <li class="on"><b>Dnes</b><p class="hist-dnes">Pizza z pece, cestoviny, denné obedy a donáška po celej Nitre.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- 5. ТЕРАСА: фото раскрывается на весь экран, день сменяется вечером -->
-<section class="terasa" id="terasa" data-prog="view">
+<section class="terasa" id="terasa" data-prog="pin">
   <div class="terasa-in">
     <div class="terasa-foto">
       <img src="img/terasa.jpg" width="1350" height="900" alt="Krytá terasa so stolmi, v diaľke hrad" loading="lazy">
       <img class="vecer" src="img/terasa-hrad.webp?v=2" width="1263" height="807" alt="Osvetlený Nitriansky hrad v noci" loading="lazy">
     </div>
     <div class="terasa-text">
-      <div class="prep terasa-prep"><button type="button" aria-pressed="true">Deň</button><button type="button" aria-pressed="false">Večer</button></div>
       <h2 class="big">Terasa</h2>
       <p>Krytá terasa na poschodí. V diaľke Nitriansky hrad, večer osvetlený.</p>
       <a class="btn btn-white" href="tel:+421376513333">Rezervovať stôl</a>
     </div>
+  </div>
+</section>
+
+<!-- 5a. НОМЕРА -->
+<section class="izby" id="izby" data-prog="view">
+    <div class="fotky" tabindex="0" role="group" aria-label="Fotky"><img src="img/izba.jpg" width="1350" height="900" alt="Dvojlôžková izba so zapnutými lampami" loading="lazy"><img src="img/izba-3.webp" width="1000" height="667" alt="Trojlôžková izba" loading="lazy"><img src="img/izba-apartman.webp" width="1000" height="667" alt="Spálňa apartmánu" loading="lazy"><img src="img/izba-kupelna.webp" width="1000" height="667" alt="Kúpeľňa apartmánu" loading="lazy"><img src="img/izba-recepcia.webp" width="1000" height="667" alt="Recepcia penziónu" loading="lazy"></div>
+  <div>
+    <h2 class="big">Izby</h2>
+    <p>Päť dvojlôžkových, dve trojlôžkové a apartmán. Klimatizácia, sprcha, TV, minibar, Wi-Fi.</p>
+    <table class="price">
+      <caption>Izba na noc s raňajkami</caption>
+      <tr><th scope="row">Dvojlôžková</th><td>69 €</td></tr>
+      <tr><th scope="row">Trojlôžková</th><td>89 €</td></tr>
+    </table>
+    <p class="note">Počas výstav 89 € a 119 €. Miestny poplatok 2 € za osobu a noc.</p>
+    <p>Prístelka alebo detská postieľka na požiadanie, polpenzia po dohode. Centrum je 15 minút pešo, zastávka MHD hneď pri penzióne, park Sihoť za rohom.</p>
+    <a class="btn btn-red" href="tel:+421905601085">Overiť voľnú izbu</a>
   </div>
 </section>
 
@@ -233,7 +230,7 @@
 </section>
 
 <!-- 5b. СВАДЬБЫ И ПРАЗДНИКИ -->
-<section class="oslavy" id="oslavy">
+<section class="oslavy" id="oslavy" data-prog="view">
   <div class="fotky" tabindex="0" role="group" aria-label="Fotky">
     <img src="img/oslavy-1.webp" width="1024" height="682" alt="Dlhý svadobný stôl s červeným behúňom" loading="lazy">
     <img src="img/oslavy-2.webp" width="1024" height="682" alt="Hlavný stôl pre mladomanželov s kvetmi" loading="lazy">
@@ -243,23 +240,6 @@
     <h2 class="big">Svadby a oslavy</h2>
     <p>Celú sálu prestrieme na bielo: obrusy, návleky na stoličky, kvety aj hlavný stôl. Hostia môžu prespať v našom penzióne.</p>
     <div class="cta"><a class="btn btn-red" href="tel:+421376513333">Dohodnúť oslavu</a><a class="link" href="mailto:info@pizzeriatoscana.sk?subject=Oslava%20v%20Toscane">Napísať e-mail</a></div>
-  </div>
-</section>
-
-<!-- 5a. НОМЕРА -->
-<section class="izby" id="izby">
-    <div class="fotky" tabindex="0" role="group" aria-label="Fotky"><img src="img/izba.jpg" width="1350" height="900" alt="Dvojlôžková izba so zapnutými lampami" loading="lazy"><img src="img/izba-3.webp" width="1000" height="667" alt="Trojlôžková izba" loading="lazy"><img src="img/izba-apartman.webp" width="1000" height="667" alt="Spálňa apartmánu" loading="lazy"><img src="img/izba-kupelna.webp" width="1000" height="667" alt="Kúpeľňa apartmánu" loading="lazy"><img src="img/izba-recepcia.webp" width="1000" height="667" alt="Recepcia penziónu" loading="lazy"></div>
-  <div>
-    <h2 class="big">Izby</h2>
-    <p>Päť dvojlôžkových, dve trojlôžkové a apartmán. Klimatizácia, sprcha, TV, minibar, Wi-Fi.</p>
-    <table class="price">
-      <caption>Izba na noc s raňajkami</caption>
-      <tr><th scope="row">Dvojlôžková</th><td>69 €</td></tr>
-      <tr><th scope="row">Trojlôžková</th><td>89 €</td></tr>
-    </table>
-    <p class="note">Počas výstav 89 € a 119 €. Miestny poplatok 2 € za osobu a noc.</p>
-    <p>Prístelka alebo detská postieľka na požiadanie, polpenzia po dohode. Centrum je 15 minút pešo, zastávka MHD hneď pri penzióne, park Sihoť za rohom.</p>
-    <a class="btn btn-red" href="tel:+421905601085">Overiť voľnú izbu</a>
   </div>
 </section>
 
@@ -311,9 +291,9 @@
   <a href="#izby">Izby</a>
 </nav>
 
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <script src="data.js?v=1"></script>
 <script src="app.js?v=16"></script>
-<script src="pohyb.js?v=2"></script>
+<script src="pohyb.js?v=4"></script>
 </body>
 </html>

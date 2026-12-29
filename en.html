@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzeria Ristorante Toscana", "alternateName": "Pensione Pizzeria Ristorante Toscana Nitra", "url": "https://mrudnit.github.io/toscana-demo/", "image": "https://mrudnit.github.io/toscana-demo/img/og.jpg", "logo": "https://mrudnit.github.io/toscana-demo/img/pec-logo.svg", "telephone": "+421902065265", "email": "info@pizzeriatoscana.sk", "servesCuisine": ["Italian", "Pizza"], "priceRange": "€€", "acceptsReservations": "True", "menu": "https://mrudnit.github.io/toscana-demo/menu.html", "foundingDate": "1993-08-08", "address": {"@type": "PostalAddress", "streetAddress": "Dolnozoborská 3335/70", "addressLocality": "Nitra", "postalCode": "949 01", "addressCountry": "SK"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.324436, "longitude": 18.090134}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Toscana+Dolnozoborsk%C3%A1+70+Nitra", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday"], "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00"}], "parentOrganization": {"@type": "Organization", "name": "TOSCANA NITRA s.r.o.", "taxID": "51482282"}}</script>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
 <main>
 
 <!-- 2. ОБЕД: белый лист -->
-<section class="obed" id="obed">
+<section class="obed" id="obed" data-prog="view">
   <figure class="obed-foto">
     <img class="on" src="img/obed-7.jpg" width="588" height="640" alt="Lasagne with pea soup for lunch" loading="lazy">
     <img src="img/obed-2.jpg" width="588" height="640" alt="" loading="lazy">
@@ -140,11 +140,11 @@
   </div>
 </section>
 
-<!-- 4. ДОСТАВКА: красная зона -->
+<!-- 4. ДОСТАВКА: белый -->
 <section class="donaska" id="donaska">
-  <h2 class="big">Nitra delivery €1</h2>
-  <div class="donaska-scena">
+  <div class="donaska-scena" data-prog="view">
     <video class="lazy-v raz" muted playsinline preload="none" poster="video/dom-noc.jpg?v=2" data-src="video/dom-noc.mp4?v=2" aria-label="Toscana house in the evening with delivery cars"></video>
+    <h2 class="big">Nitra delivery €1</h2>
   </div>
   <div class="donaska-grid">
     <dl class="facts">
@@ -153,66 +153,63 @@
       <div><dt>Payment</dt><dd>cash, card or meal vouchers. Tell us in advance if paying by card.</dd></div>
     </dl>
     <div class="cta">
-      <a class="btn btn-white" href="https://toscana-nitra.mojaapka.sk/" rel="noopener">Order online</a>
+      <a class="btn btn-red" href="https://toscana-nitra.mojaapka.sk/" rel="noopener">Order online</a>
       <a class="link" href="tel:+421902065265">0902 065 265</a>
     </div>
   </div>
 </section>
 
-<!-- 2b. КАК ВОЗНИКАЕТ ПИЦЦА: этапы по прокрутке -->
-<section class="etapy" aria-labelledby="etapy-h">
-  <div class="etapy-in">
-    <h2 class="mid" id="etapy-h">How a pizza is made</h2>
-    <div class="etapy-img" aria-hidden="true">
-      <img class="on" src="img/etapy/1-gula.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/etapy/2-cesto.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/etapy/3-paradajky.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/etapy/4-mozzarella.webp?v=2" width="900" height="900" alt="" loading="lazy">
-      <img src="img/p/margherita.webp" width="900" height="900" alt="" loading="lazy">
-    </div>
-    <ol class="etapy-kroky">
-      <li class="on"><b>Dough ball</b><span>Every pizza starts here.</span></li>
-      <li><b>Stretch</b><span>The dough becomes a thin base.</span></li>
-      <li><b>Tomatoes</b><span>Sauce right up to the rim.</span></li>
-      <li><b>Mozzarella &amp; basil</b><span>Torn cheese, fresh basil.</span></li>
-      <li><b>Into the oven</b><span>The crust puffs up and chars. Done.</span></li>
-    </ol>
-    <div class="etapy-pas"></div>
-  </div>
-</section>
-
 <!-- 4b. ИСТОРИЯ -->
-<section class="hist" aria-labelledby="hist-h">
+<section class="hist" aria-labelledby="hist-h" data-prog="pin">
   <div class="hist-in">
-    <h2 class="sr" id="hist-h">Since 1993</h2>
-    <div class="hist-rok" aria-hidden="true"><i>1</i><i>9</i><i>9</i><i>3</i></div>
-    <div class="hist-foto" aria-hidden="true">
-      <img class="znak on" src="img/pec-logo.svg" width="300" height="300" alt="">
+    <div class="hist-bg" aria-hidden="true">
       <img src="img/dom-den.webp" width="1350" height="900" alt="" loading="lazy">
       <img src="img/hala.jpg" width="1350" height="900" alt="" loading="lazy">
     </div>
-    <div class="prep hist-prep"></div>
+    <h2 class="sr" id="hist-h">Since 1993</h2>
+    <div class="hist-vek" aria-hidden="true"><b>33</b><span>years</span></div>
+    <div class="hist-meria" aria-hidden="true">
+      <div class="hist-pizza"><img src="img/p/margherita.webp" width="900" height="900" alt="" loading="lazy"></div>
+      <div class="hist-meter"><i></i><em></em></div>
+      <div class="hist-roky"><span>1993</span><span>2012</span><span>Today</span></div>
+    </div>
     <ol class="hist-line">
-      <li class="on"><b>8. 8. 1993</b><p>The first pizzeria opens on Zobor. The oldest Italian pizzeria in Nitra.</p></li>
+      <li><b>8. 8. 1993</b><p>The first pizzeria opens on Zobor. The oldest Italian pizzeria in Nitra.</p></li>
       <li><b>2012</b><p>Our own house on Dolnozoborská street, opposite Zobor school. Restaurant, terrace and guesthouse under one roof.</p></li>
-      <li><b>Today</b><p>Wood-fired pizza, pasta, daily lunches and delivery all over Nitra.</p></li>
+      <li class="on"><b>Today</b><p class="hist-dnes">Wood-fired pizza, pasta, daily lunches and delivery all over Nitra.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- 5. ТЕРАСА: фото раскрывается на весь экран, день сменяется вечером -->
-<section class="terasa" id="terasa" data-prog="view">
+<section class="terasa" id="terasa" data-prog="pin">
   <div class="terasa-in">
     <div class="terasa-foto">
       <img src="img/terasa.jpg" width="1350" height="900" alt="Covered terrace with tables, castle in the distance" loading="lazy">
       <img class="vecer" src="img/terasa-hrad.webp?v=2" width="1263" height="807" alt="Nitra Castle lit up at night" loading="lazy">
     </div>
     <div class="terasa-text">
-      <div class="prep terasa-prep"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Evening</button></div>
       <h2 class="big">Terrace</h2>
       <p>Covered first-floor terrace. Nitra Castle in the distance, lit up at night.</p>
       <a class="btn btn-white" href="tel:+421376513333">Book a table</a>
     </div>
+  </div>
+</section>
+
+<!-- 5a. НОМЕРА -->
+<section class="izby" id="izby" data-prog="view">
+    <div class="fotky" tabindex="0" role="group" aria-label="Photos"><img src="img/izba.jpg" width="1350" height="900" alt="Twin room with lamps on" loading="lazy"><img src="img/izba-3.webp" width="1000" height="667" alt="Triple room" loading="lazy"><img src="img/izba-apartman.webp" width="1000" height="667" alt="Apartment bedroom" loading="lazy"><img src="img/izba-kupelna.webp" width="1000" height="667" alt="Apartment bathroom" loading="lazy"><img src="img/izba-recepcia.webp" width="1000" height="667" alt="Guesthouse reception" loading="lazy"></div>
+  <div>
+    <h2 class="big">Rooms</h2>
+    <p>Five double rooms, two triple rooms and an apartment. Air conditioning, shower, TV, minibar, Wi-Fi.</p>
+    <table class="price">
+      <caption>Room per night, breakfast included</caption>
+      <tr><th scope="row">Double</th><td>69 €</td></tr>
+      <tr><th scope="row">Triple</th><td>89 €</td></tr>
+    </table>
+    <p class="note">During trade fairs €89 and €119. City tax €2 per person per night.</p>
+    <p>Extra bed or cot on request, half board by arrangement. The centre is a 15-minute walk, the bus stop is right outside and Sihoť park is around the corner.</p>
+    <a class="btn btn-red" href="tel:+421905601085">Check availability</a>
   </div>
 </section>
 
@@ -233,7 +230,7 @@
 </section>
 
 <!-- 5b. СВАДЬБЫ И ПРАЗДНИКИ -->
-<section class="oslavy" id="oslavy">
+<section class="oslavy" id="oslavy" data-prog="view">
   <div class="fotky" tabindex="0" role="group" aria-label="Photos">
     <img src="img/oslavy-1.webp" width="1024" height="682" alt="Long wedding table with a red runner" loading="lazy">
     <img src="img/oslavy-2.webp" width="1024" height="682" alt="Head table for the newlyweds with flowers" loading="lazy">
@@ -243,23 +240,6 @@
     <h2 class="big">Weddings &amp; parties</h2>
     <p>We set the whole hall in white: tablecloths, chair covers, flowers and a head table. Guests can stay the night in our guesthouse.</p>
     <div class="cta"><a class="btn btn-red" href="tel:+421376513333">Plan your party</a><a class="link" href="mailto:info@pizzeriatoscana.sk?subject=Oslava%20v%20Toscane">Send an email</a></div>
-  </div>
-</section>
-
-<!-- 5a. НОМЕРА -->
-<section class="izby" id="izby">
-    <div class="fotky" tabindex="0" role="group" aria-label="Photos"><img src="img/izba.jpg" width="1350" height="900" alt="Twin room with lamps on" loading="lazy"><img src="img/izba-3.webp" width="1000" height="667" alt="Triple room" loading="lazy"><img src="img/izba-apartman.webp" width="1000" height="667" alt="Apartment bedroom" loading="lazy"><img src="img/izba-kupelna.webp" width="1000" height="667" alt="Apartment bathroom" loading="lazy"><img src="img/izba-recepcia.webp" width="1000" height="667" alt="Guesthouse reception" loading="lazy"></div>
-  <div>
-    <h2 class="big">Rooms</h2>
-    <p>Five double rooms, two triple rooms and an apartment. Air conditioning, shower, TV, minibar, Wi-Fi.</p>
-    <table class="price">
-      <caption>Room per night, breakfast included</caption>
-      <tr><th scope="row">Double</th><td>69 €</td></tr>
-      <tr><th scope="row">Triple</th><td>89 €</td></tr>
-    </table>
-    <p class="note">During trade fairs €89 and €119. City tax €2 per person per night.</p>
-    <p>Extra bed or cot on request, half board by arrangement. The centre is a 15-minute walk, the bus stop is right outside and Sihoť park is around the corner.</p>
-    <a class="btn btn-red" href="tel:+421905601085">Check availability</a>
   </div>
 </section>
 
@@ -311,9 +291,9 @@
   <a href="#izby">Rooms</a>
 </nav>
 
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <script src="data.js?v=1"></script>
 <script src="app.js?v=16"></script>
-<script src="pohyb.js?v=2"></script>
+<script src="pohyb.js?v=4"></script>
 </body>
 </html>
