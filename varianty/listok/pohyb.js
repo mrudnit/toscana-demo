@@ -1,77 +1,89 @@
+/* Návrh 2: pohyb z verzie 27. 12. */
 (() => {
-  /* Движение главной. Блоки движутся вместе с прокруткой.
+  /* Движение главной. Сцены играют один раз сами и слушаются нажатия, прокрутку не держат.
      При «меньше движения» всё сразу в готовом виде, кнопки работают */
   const EN = document.documentElement.lang === 'en', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  if (!still) document.documentElement.classList.add('pohyb');
+  /* раз, когда блок на экране */
+  const raz = (el, fn, threshold = .5) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
 
-  const obm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-
-  /* 1. История: сколько лет, столько сантиметров. p = 0..1 */
-  const hist = $('.hist'), vek = $('.hist-vek b'), vekT = $('.hist-vek span'), cm = $('.hist-meter em');
-  const hl = $$('.hist-line li'), hb = $$('.hist-bg img'), hr = $$('.hist-roky span');
-  const [Y, M, D] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bratislava' }).format(new Date()).split('-').map(Number);
-  const ROKOV = Y - 1993 - (M < 8 || (M === 8 && D < 8) ? 1 : 0);
-  if (ROKOV === 33) $('.hist-dnes').textContent = EN ? '33 years, a centimetre for each. Exactly the size of our pizza: 33 cm.' : 'Za každý rok centimeter. Presne toľko má naša pizza: 33 cm.';
-  let bolo = -1;
-  const historia = p => {
-    const x = obm((p - .04) / .82) * ROKOV, n = Math.round(x);
-    hist.style.setProperty('--n', obm(x / ROKOV, .03).toFixed(4)); hist.style.setProperty('--r', (x * 11).toFixed(1) + 'deg');
-    if (n === bolo) return; bolo = n;
-    vek.textContent = n; cm.textContent = n + ' cm';
-    vekT.textContent = EN ? (n === 1 ? 'year' : 'years') : n === 1 ? 'rok' : n > 1 && n < 5 ? 'roky' : 'rokov';
-    const k = n < 19 ? 0 : n < ROKOV - 2 ? 1 : 2;
-    [hl, hr].forEach(a => a.forEach((e, i) => e.classList.toggle('on', i === k)));
-    hb.forEach((e, i) => e.classList.toggle('on', i === k - 1));
+  /* 1. Этапы пиццы: 5 шагов по 0,9 с, полоски можно нажать */
+  const et = $('.etapy'), imgs = $$('.etapy-img img', et), kroky = $$('.etapy-kroky li', et), pas = $('.etapy-pas', et);
+  let etT;
+  const etapa = k => {
+    et.style.setProperty('--k', k);
+    [imgs, kroky].forEach(a => a.forEach((x, i) => x.classList.toggle('on', i === k)));
+    $$('button', pas).forEach((b, i) => { b.classList.toggle('bolo', i <= k); b.setAttribute('aria-pressed', i === k); });
+    et.classList.toggle('hori', k === imgs.length - 1);
   };
-  historia(1);
+  pas.append(...kroky.map((li, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', $('b', li).textContent);
+    b.onclick = () => { clearInterval(etT); etapa(i); }; return b;
+  }));
+  if (still) etapa(imgs.length - 1);
+  else { etapa(0); raz(et, () => { let k = 0; etT = setInterval(() => { etapa(++k); if (k >= imgs.length - 1) clearInterval(etT); }, 900); }); }
 
-  /* 2. Первый экран: одна пицца. Показываем, когда готовы шрифт, картинка и меню, но не дольше 1,5 с */
-  const him = $('.hero-pizza img'), root = document.documentElement;
-  Promise.race([
-    Promise.allSettled([document.fonts.load('400 40px Dela'), document.fonts.load('700 16px Wix'), him.decode(), window.toscanaReady]),
-    new Promise(r => setTimeout(r, 1500))
-  ]).then(() => root.classList.remove('nacitava'));
+  /* 2. История: годы крутятся сами, кнопки 1993 / 2012 / сегодня */
+  const hist = $('.hist'), cisla = $$('.hist-rok i'), hl = $$('.hist-line li'), hf = $$('.hist-foto img'), hp0 = $('.hist-prep');
+  const ROKY = [1993, 2012, new Date().getFullYear()];
+  let rok = 1993, beh = 0, hT;
+  const pisRok = r => String(r).split('').forEach((c, i) => { cisla[i].textContent = c; });
+  const doba = (k, hned) => {
+    [hl, hf].forEach(a => a.forEach((x, i) => x.classList.toggle('on', i === k)));
+    $$('button', hp0).forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+    cancelAnimationFrame(beh);
+    const od = rok, ciel = ROKY[k];
+    if (hned || still) { rok = ciel; return pisRok(rok); }
+    const t0 = performance.now(), krok = t => {
+      const p = Math.min(1, Math.max(0, (t - t0) / 700)); rok = Math.round(od + (ciel - od) * (1 - (1 - p) ** 3)); pisRok(rok);
+      if (p < 1) beh = requestAnimationFrame(krok);
+    };
+    beh = requestAnimationFrame(krok);
+  };
+  hp0.append(...hl.map((li, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = i ? $('b', li).textContent : '1993';
+    b.onclick = () => { clearTimeout(hT); doba(i); }; return b;
+  }));
+  doba(0, true);
+  if (!still) raz(hist, () => { hT = setTimeout(() => { doba(1); hT = setTimeout(() => doba(2), 2200); }, 1000); });
 
+  /* 3. Терраса: день / вечер */
+  const ter = $('.terasa'), tb = $$('.terasa-prep button'); let tT;
+  const cas = v => { ter.classList.toggle('je-vecer', !!v); tb.forEach((b, i) => b.setAttribute('aria-pressed', i === v)); };
+  tb.forEach((b, i) => { b.onclick = () => { clearTimeout(tT); cas(i); }; });
+  if (!still) raz(ter, () => { tT = setTimeout(() => cas(1), 2400); }, .6);
+
+  /* 4. Первый экран показываем, когда готовы шрифт и меню, но не дольше 1,5 с */
+  Promise.race([Promise.allSettled([document.fonts.load('800 40px Wix'), window.toscanaReady]), new Promise(r => setTimeout(r, 1500))])
+    .then(() => document.documentElement.classList.remove('nacitava'));
   if (still) return;
 
-  /* 5. Заголовки разбиты на слова, поднимаются вместе с прокруткой */
-  const slova = $$('main h2:not(.sr), footer h2').map(h => {
-    const w = [];
+  /* 5. Заголовки поднимаются из-под строки */
+  $$('main h2:not(.sr)').forEach(h => {
+    let n = 0;
     h.replaceChildren(...[...h.childNodes].flatMap(u => u.nodeType !== 3 ? [u] : u.textContent.split(/( +)/).filter(Boolean).map(t => {
       if (!t.trim()) return t;
       const o = document.createElement('span'), i = document.createElement('span');
-      o.className = 'sl'; i.textContent = t; w.push(i); o.append(i); return o;
+      o.className = 'sl'; i.textContent = t; i.style.transitionDelay = n++ * 50 + 'ms'; o.append(i); return o;
     })));
-    return { h, w };
+    h.classList.add('slova'); raz(h, () => h.classList.add('tu'), 0);
   });
 
-  /* 7. Всё движение от прокрутки. Значения мягко догоняют палец или колесо */
-  const sek = $$('[data-prog]').map(el => ({ el, pin: el.dataset.prog === 'pin', p: -1 }));
-  const toc = [him, $('.kotuc img')], kruh = $('.pizza-kruh'), nadpis = $('.hero h1'), ter = $('.terasa');
-  let terP = 0;
-  let y = scrollY, bezi = false, zivy = false;
-  /* до первого действия человека ничего не догоняем: после перезагрузки всё сразу на своих местах */
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { zivy = true; }, { passive: true, once: true }));
+  /* 6. На компьютере пицца меняется при наведении на строку */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.list-red li').forEach(li => {
+    let t; li.addEventListener('pointerenter', () => { t = setTimeout(() => $('.pick', li).click(), 140); });
+    li.addEventListener('pointerleave', () => clearTimeout(t));
+  });
+
+  /* 7. Прокрутка: раскрытие террасы, сдвиг зала, вращение пицц */
+  const sek = $$('[data-prog]'), toc = [$('.kotuc img')];
+  let caka = false;
   const kresli = () => {
-    const d = scrollY - y; y = !zivy || Math.abs(d) < .5 || Math.abs(d) > innerHeight * 1.5 ? scrollY : y + d * .22;
-    const vh = innerHeight, posun = scrollY - y;   /* насколько картинка отстаёт от реальной прокрутки */
-    /* сначала все замеры, потом все записи */
-    const rs = sek.map(s => s.el.getBoundingClientRect()), rh = slova.map(s => s.h.getBoundingClientRect().top + posun), rk = kruh.parentNode.getBoundingClientRect().top + posun;
-    const ot = toc.map(im => im.closest('header, section').offsetTop);
-    sek.forEach((s, i) => {
-      const t = rs[i].top + posun, v = rs[i].height;
-      const z = s.el === hist ? .85 : .35;   /* история начинается раньше, чтобы не было пустого экрана с нулём */
-      const p = obm(s.pin ? (vh * z - t) / Math.max(1, v - vh * (1 - z)) : (vh - t) / (vh + v));
-      if (Math.abs(p - s.p) < .0004) return; s.p = p; s.el.style.setProperty('--p', p.toFixed(4));
-      if (s.el === hist) historia(p);
-      if (s.el === ter) terP = p;
-    });
-    slova.forEach((s, i) => { const t = ter.contains(s.h) ? terP * 6 : (vh * .99 - rh[i]) / (vh * .26); s.w.forEach((w, k) => { const q = 1 - obm(t - k * .14); w.style.transform = q ? `translateY(${(q * 125).toFixed(1)}%) rotate(${(q * 5).toFixed(2)}deg)` : 'none'; }); });
-    kruh.style.setProperty('--in', obm((vh - rk) / (vh * .55)).toFixed(3));
-    toc.forEach((im, i) => { im.style.transform = `rotate(${((y - ot[i]) * .16).toFixed(1)}deg)`; });
-    if (y < vh) nadpis.style.translate = `0 ${(y * .28).toFixed(1)}px`;
-    if (y !== scrollY) requestAnimationFrame(kresli); else bezi = false;
+    caka = false; const vh = innerHeight;
+    sek.forEach(s => { const r = s.getBoundingClientRect(); if (r.bottom > -vh && r.top < vh * 2) s.style.setProperty('--p', Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))).toFixed(4)); });
+    toc.forEach(im => { im.style.transform = `rotate(${(scrollY - im.closest('header, section').offsetTop) * .12}deg)`; });
   };
-  const ziadaj = () => { if (!bezi) { bezi = true; requestAnimationFrame(kresli); } };
-  addEventListener('scroll', ziadaj, { passive: true }); addEventListener('resize', ziadaj); addEventListener('load', ziadaj); kresli();
+  const ziadaj = () => { if (!caka) { caka = true; requestAnimationFrame(kresli); } };
+  addEventListener('scroll', ziadaj, { passive: true }); addEventListener('resize', ziadaj); kresli();
 })();

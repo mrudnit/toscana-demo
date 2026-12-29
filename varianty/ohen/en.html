@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzeria Ristorante Toscana", "alternateName": "Pensione Pizzeria Ristorante Toscana Nitra", "url": "https://mrudnit.github.io/toscana-demo/", "image": "https://mrudnit.github.io/toscana-demo/img/og.jpg", "logo": "https://mrudnit.github.io/toscana-demo/img/pec-logo.svg", "telephone": "+421902065265", "email": "info@pizzeriatoscana.sk", "servesCuisine": ["Italian", "Pizza"], "priceRange": "€€", "acceptsReservations": "True", "menu": "https://mrudnit.github.io/toscana-demo/menu.html", "foundingDate": "1993-08-08", "address": {"@type": "PostalAddress", "streetAddress": "Dolnozoborská 3335/70", "addressLocality": "Nitra", "postalCode": "949 01", "addressCountry": "SK"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.324436, "longitude": 18.090134}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Toscana+Dolnozoborsk%C3%A1+70+Nitra", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday"], "opens": "10:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00"}], "parentOrganization": {"@type": "Organization", "name": "TOSCANA NITRA s.r.o.", "taxID": "51482282"}}</script>
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=101">
 <link rel="preload" href="fonts/wix.woff" as="font" type="font/woff" crossorigin>
 <script>
 /* до первой отрисовки: высоты блоков сразу верные, первый экран ждёт готовности. 2,5 с: страховка */
@@ -30,6 +30,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.document
 
 <!-- 1. ВХОД: красный плакат -->
 <p class="oznam" role="status" hidden></p>
+<div class="brana"><i class="kotva" id="obed"></i>
+<div class="brana-h">
 <header class="hero" id="top">
   <picture class="ohen-foto" aria-hidden="true"><source media="(min-width: 960px)" srcset="img/pec-siroka.jpg"><img src="img/pec-tel.jpg" alt="" fetchpriority="high"></picture>
   <div class="hero-top">
@@ -54,16 +56,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.document
     </a>
   </div>
 </header>
-
-<div class="pas" aria-hidden="true"><div class="pas-in">
-  <span>Lunch 10:00 – 14:00</span><span>Soup included</span><span>Delivery in Nitra €1</span><span>Wood-fired pizza since 1993</span><span>Terrace with castle view</span>
-  <span>Lunch 10:00 – 14:00</span><span>Soup included</span><span>Delivery in Nitra €1</span><span>Wood-fired pizza since 1993</span><span>Terrace with castle view</span>
-</div></div>
-
-<main>
-
-<!-- 2. ОБЕД: белый лист -->
-<section class="obed" id="obed" data-prog="view">
+</div>
+<section class="obed" data-prog="view">
   <figure class="obed-foto">
     <img class="on" src="img/obed-7.jpg" width="588" height="640" alt="Lasagne with pea soup for lunch" loading="lazy">
     <img src="img/obed-2.jpg" width="588" height="640" alt="" loading="lazy">
@@ -118,6 +112,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.document
     </div>
   </div>
 </section>
+<div class="brana-kon"></div>
+</div>
+
+<div class="pas" aria-hidden="true"><div class="pas-in">
+  <span>Lunch 10:00 – 14:00</span><span>Soup included</span><span>Delivery in Nitra €1</span><span>Wood-fired pizza since 1993</span><span>Terrace with castle view</span>
+  <span>Lunch 10:00 – 14:00</span><span>Soup included</span><span>Delivery in Nitra €1</span><span>Wood-fired pizza since 1993</span><span>Terrace with castle view</span>
+</div></div>
+
+<main>
+
+<!-- 2. ОБЕД: белый лист -->
 
 <!-- 3. ПИЦЦА: красный -->
 <section class="pizza" id="pizza">
@@ -165,25 +170,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.document
 </section>
 
 <!-- 4b. ИСТОРИЯ -->
-<section class="hist" aria-labelledby="hist-h" data-prog="pin">
-  <div class="hist-in">
-    <div class="hist-bg" aria-hidden="true">
-      <img src="img/dom-den.webp" width="1350" height="900" alt="" loading="lazy">
-      <img src="img/hala.jpg" width="1350" height="900" alt="" loading="lazy">
-    </div>
-    <h2 class="sr" id="hist-h">Since 1993</h2>
-    <div class="hist-vek" aria-hidden="true"><b>33</b><span>years</span></div>
-    <div class="hist-meria" aria-hidden="true">
-      <div class="hist-pizza"><img src="img/p/margherita.webp" width="900" height="900" alt="" loading="lazy"></div>
-      <div class="hist-meter"><i></i><em></em></div>
-      <div class="hist-roky"><span>1993</span><span>2012</span><span>Today</span></div>
-    </div>
-    <ol class="hist-line">
+<section class="hist" aria-labelledby="hist-h">
+  <h2 class="sr" id="hist-h">Since 1993</h2>
+  <div class="hist-obluk" data-prog="view"><img src="img/dom-den.webp" width="1350" height="900" alt="" loading="lazy"></div>
+  <ol class="hist-line">
       <li><b>8. 8. 1993</b><p>The first pizzeria opens on Zobor. The oldest Italian pizzeria in Nitra.</p></li>
       <li><b>2012</b><p>Our own house on Dolnozoborská street, opposite Zobor school. Restaurant, terrace and guesthouse under one roof.</p></li>
       <li class="on"><b>Today</b><p class="hist-dnes">Wood-fired pizza, pasta, daily lunches and delivery all over Nitra.</p></li>
     </ol>
-  </div>
 </section>
 
 <!-- 5. ТЕРАСА: фото раскрывается на весь экран, день сменяется вечером -->
@@ -299,6 +293,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.document
 <script src="config.js?v=3"></script>
 <script src="data.js?v=2"></script>
 <script src="app.js?v=19"></script>
-<script src="pohyb.js?v=6"></script>
+<script src="pohyb.js?v=101"></script>
 </body>
 </html>
