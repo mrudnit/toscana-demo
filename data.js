@@ -4,7 +4,7 @@ window.TOSCANA = (() => {
   const ls = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
   const HODINY = { tyzden: [['10:00', '21:00'], ['10:00', '21:00'], ['10:00', '22:00'], ['10:00', '22:00'], ['10:00', '22:00'], ['11:00', '22:00'], ['11:00', '20:00']], dni: [] };
   const zober = async (cesta, o = {}, token) => {
-    const r = await fetch(url.replace(/\/$/, '') + cesta, { ...o, signal: AbortSignal.timeout(12000), headers: { apikey: key, 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }), ...o.headers } });
+    const r = await fetch(url.replace(/\/$/, '') + cesta, { ...o, signal: AbortSignal.timeout(o.method ? 12000 : 6000), headers: { apikey: key, 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }), ...o.headers } });
     const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
     if (!r.ok) throw Object.assign(new Error(j?.message || j?.msg || j?.error_description || String(r.status)), { status: r.status });
     return j;
@@ -22,11 +22,14 @@ window.TOSCANA = (() => {
     prihlaseny: () => !online || !!ls.get(SES),
     prihlas: async (email, password) => uloz_ses(await zober('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email, password }) })),
     odhlas: () => localStorage.removeItem(SES),
+    /* naposledy načítané údaje, aby sa stránka ukázala hneď */
+    cache: () => online ? ls.get('toscana-cache') : null,
     /* vráti { obedy, hodiny, menu }, čo chýba, je null */
     citaj: async () => {
       const von = { obedy: null, hodiny: null, menu: null };
       if (!online) { for (const k in von) von[k] = ls.get('toscana-obsah-' + k); return von; }
       (await zober('/rest/v1/obsah?select=kluc,data')).forEach(r => { von[r.kluc] = r.data; });
+      try { ls.set('toscana-cache', von); } catch (e) {}
       return von;
     },
     uloz: async (kluc, data) => {

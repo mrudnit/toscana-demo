@@ -3,7 +3,6 @@
      При «меньше движения» всё сразу в готовом виде, кнопки работают */
   const EN = document.documentElement.lang === 'en', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  if (!still) document.documentElement.classList.add('pohyb');
 
   const obm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -26,36 +25,14 @@
   };
   historia(1);
 
-  /* 4. Первый экран: пиццы сменяют друг друга, каждую можно взять */
-  const hero = $('.hero'), hp = $('.hero-pizza'), him = $('img', hp);
-  const menu = () => $$('.list-red li').filter(li => !li.hidden).map(li => ({ img: `img/p/${li.dataset.img}.webp`, n: $('.pick', li).firstChild.textContent.trim(), p: $('b', li).dataset.p.split('|')[0] }));
-  const chip = document.createElement('div'); chip.className = 'hero-chip';
-  chip.innerHTML = '<span><b></b><small></small></span><button class="add" type="button">+</button>';
-  $('.hero-cta').prepend(chip);
-  let ter0 = 'Margherita', stoj = false, vidno = true;
-  const popis = () => {
-    const a = menu(), m = a.find(x => x.n === ter0) || a[0]; chip.hidden = !m; if (!m) return;
-    if (m.n !== ter0) { ter0 = m.n; him.src = m.img; }
-    $('b', chip).textContent = m.n; $('small', chip).textContent = `33 cm, ${m.p} €`;
-    $('.add', chip).setAttribute('aria-label', (EN ? 'Add to order: Pizza ' : 'Pridať do objednávky: Pizza ') + m.n);
-    $('.add', chip).onclick = () => window.toscanaAdd(`Pizza ${m.n} 33 cm`, parseFloat(m.p.replace(',', '.')), false);
-  };
-  popis(); addEventListener('toscana-ceny', popis);
+  /* 2. Первый экран: одна пицца. Показываем, когда готовы шрифт, картинка и меню, но не дольше 1,5 с */
+  const him = $('.hero-pizza img'), root = document.documentElement;
+  Promise.race([
+    Promise.allSettled([document.fonts.load('400 40px Dela'), document.fonts.load('700 16px Wix'), him.decode(), window.toscanaReady]),
+    new Promise(r => setTimeout(r, 1500))
+  ]).then(() => root.classList.remove('nacitava'));
 
   if (still) return;
-  [chip, hp].forEach(x => { x.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') stoj = true; }); x.addEventListener('pointerleave', () => { stoj = false; }); });
-  chip.addEventListener('focusin', () => { stoj = true; }); chip.addEventListener('focusout', () => { stoj = false; });
-  new IntersectionObserver(e => { vidno = e[0].isIntersecting; }, { threshold: .3 }).observe(hero);
-  setInterval(async () => {
-    const a = menu(); if (stoj || !vidno || document.hidden || a.length < 2) return;
-    const m = a[(a.findIndex(x => x.n === ter0) + 1) % a.length], im = new Image(); im.src = m.img;
-    try { await im.decode(); } catch (e) { return; }
-    chip.classList.add('meni');
-    hp.animate([{ transform: 'none' }, { transform: 'translate(75%, 12%) rotate(150deg)' }], { duration: 380, easing: 'cubic-bezier(.6,0,.9,.4)' }).onfinish = () => {
-      him.src = m.img; ter0 = m.n; popis(); chip.classList.remove('meni');
-      hp.animate([{ transform: 'translate(75%, 12%) rotate(150deg)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    };
-  }, 5000);
 
   /* 5. Заголовки разбиты на слова, поднимаются вместе с прокруткой */
   const slova = $$('main h2:not(.sr), footer h2').map(h => {
@@ -68,19 +45,15 @@
     return { h, w };
   });
 
-  /* 6. На компьютере пицца меняется при наведении на строку */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.list-red li').forEach(li => {
-    let t; li.addEventListener('pointerenter', () => { t = setTimeout(() => $('.pick', li).click(), 140); });
-    li.addEventListener('pointerleave', () => clearTimeout(t));
-  });
-
   /* 7. Всё движение от прокрутки. Значения мягко догоняют палец или колесо */
   const sek = $$('[data-prog]').map(el => ({ el, pin: el.dataset.prog === 'pin', p: -1 }));
   const toc = [him, $('.kotuc img')], kruh = $('.pizza-kruh'), nadpis = $('.hero h1'), ter = $('.terasa');
   let terP = 0;
-  let y = scrollY, bezi = false;
+  let y = scrollY, bezi = false, zivy = false;
+  /* до первого действия человека ничего не догоняем: после перезагрузки всё сразу на своих местах */
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { zivy = true; }, { passive: true, once: true }));
   const kresli = () => {
-    const d = scrollY - y; y = Math.abs(d) < .5 || Math.abs(d) > innerHeight * 1.5 ? scrollY : y + d * .22;
+    const d = scrollY - y; y = !zivy || Math.abs(d) < .5 || Math.abs(d) > innerHeight * 1.5 ? scrollY : y + d * .22;
     const vh = innerHeight, posun = scrollY - y;   /* насколько картинка отстаёт от реальной прокрутки */
     /* сначала все замеры, потом все записи */
     const rs = sek.map(s => s.el.getBoundingClientRect()), rh = slova.map(s => s.h.getBoundingClientRect().top + posun), rk = kruh.parentNode.getBoundingClientRect().top + posun;

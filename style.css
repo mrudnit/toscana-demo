@@ -51,13 +51,12 @@ h1, h2, h3, p, figure { margin: 0; }
 .brand {
   position: relative; z-index: 2; margin-top: 22px;
   font: 400 clamp(60px, 18.5vw, 300px)/.85 "Dela", sans-serif; letter-spacing: -.035em;
-  animation: rise .9s cubic-bezier(.2, .8, .2, 1) both;
+  
 }
-.hero-lead { position: relative; z-index: 2; margin-top: 12px; max-width: 28ch; font-size: 18px; animation: rise .9s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-lead { position: relative; z-index: 2; margin-top: 12px; max-width: 28ch; font-size: 18px; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
 .hero-pizza {
   position: relative; width: 108vw; aspect-ratio: 1; margin: 18px 0 0 -4vw; will-change: transform;
-  animation: roll 1.4s cubic-bezier(.2, .8, .2, 1) both;
 }
 .hero-pizza img, .pizza-kruh img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 30px 34px rgba(70, 0, 0, .55)); }
 @keyframes roll { from { transform: translateX(60%) rotate(120deg); } }
@@ -350,8 +349,6 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 
 /* первый экран */
 .toc { width: 100%; height: 100%; }
-.pohyb .toc { animation: toc 90s linear infinite; }
-@keyframes toc { to { transform: rotate(360deg); } }
 .hero-chip { flex: 0 0 100%; display: flex; align-items: center; gap: 14px; width: max-content; }
 .hero-chip span { display: grid; padding: 9px 20px; border-radius: 26px; background: var(--red-dark); min-width: 190px; transition: opacity .2s, transform .35s; }
 .hero-chip b { font: 400 22px/1.1 "Dela", sans-serif; }
@@ -519,3 +516,9 @@ body.s-kosikom { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) +
 .terasa-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red-dark); opacity: calc(clamp(0, calc((var(--p, 0) - .55) * 4), 1) * .28); }
 .terasa-foto::after { z-index: 1; }
 .donaska-scena video { filter: saturate(.45); }
+
+/* Загрузка: пока не готово, стоит чистый красный экран, потом одно движение. Дальше только прокрутка */
+.brand, .hero-lead, .hero-cta { transition: opacity .5s; }
+.hero-pizza { transition: opacity .5s, transform 1s cubic-bezier(.2, .8, .2, 1); }
+.nacitava :is(.brand, .hero-lead, .hero-cta, .hero-pizza) { opacity: 0; transition: none; }
+.nacitava .hero-pizza { transform: translateX(22%) rotate(40deg); }

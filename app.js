@@ -235,7 +235,7 @@
         b.onclick = () => add(n, num(cena), true);
         li.append(el('span', '', n), el('b', '', cena + ' €'), b); ul.append(li);
       });
-      panel.replaceChildren(el('p', 'soup', `10:00 – 14:00. ${T('Polievka v cene', 'Soup included')}: ${soup}.`), ul);
+      panel.replaceChildren(el('p', 'soup', `10:00 – 14:00. ${T('Polievka v cene', 'Soup included')}${soup ? ': ' + soup : ''}.`), ul);
     });
     obedDni();
   };
@@ -262,19 +262,29 @@
     const b = li.querySelector('b'), k = document.querySelector('[data-size="1"]').getAttribute('aria-checked') === 'true' ? 1 : 0, p = [i.p[0], i.p[1] || i.p[0]];
     b.dataset.p = p.join('|'); b.textContent = p[k] + ' €';
   });
-  const obnov = () => window.TOSCANA.citaj().then(d => {
+  const pouzi = d => {
     if (d.hodiny) hodiny = d.hodiny;
     ukazHodiny();
     if (d.menu) { ukazCeny(d.menu); dispatchEvent(new Event('toscana-ceny')); }
     if (tabs.length) {
       const f = d.obedy || { stale: [], dni: {} }, days = {};
       Object.entries(f.dni).forEach(([k, x]) => { days[k] = x.zatvorene ? { soup: x.dovod, items: [] } : { soup: x.polievka, items: [...x.jedla, ...f.stale] }; });
+      /* stále jedlá platia každý pracovný deň, aj keď deň ešte nie je vyplnený */
+      if (f.stale.length) for (let t = Date.parse(nitraDen().d + 'T12:00Z'), n = 0; n < 5; t += 864e5) {
+        const x = new Date(t), k = x.toISOString().slice(0, 10);
+        if (x.getUTCDay() % 6) { n++; days[k] ||= { soup: '', items: f.stale }; }
+      }
       Object.keys(days).forEach(k => { const v = vynimka(k); if (v?.zatv) days[k] = { soup: v.text, items: [] }; });
       if (Object.keys(days).length) ukazDni(days);
     }
     draw();
-  }).catch(() => {});
-  obnov();
+  };
+  let mam = '';
+  const obnov = () => window.TOSCANA.citaj().then(d => { const t = JSON.stringify(d); if (t !== mam) { mam = t; pouzi(d); } }).catch(() => {});
+  const ulozene = window.TOSCANA.cache();
+  if (ulozene) { mam = JSON.stringify(ulozene); try { pouzi(ulozene); } catch (e) { mam = ''; } }
+  const cerstve = obnov();
+  window.toscanaReady = ulozene ? null : cerstve;   /* pohyb.js на это ждёт */
   addEventListener('storage', e => { if (e.key?.startsWith('toscana-obsah-')) obnov(); });
 
   /* Видео грузятся и играют только на экране; при «меньше движения» стоит постер */

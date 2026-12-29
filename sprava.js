@@ -161,7 +161,7 @@
     if (!zmenene.size) return stav('Nič sa nezmenilo');
     const ch = chyba(); if (ch) return stav(ch, true);
     const b = $('.s-ulozit button'); b.disabled = true; stav('Ukladám…');
-    try { for (const k of [...zmenene]) { await DB.uloz(k, cisto[k]()); zmenene.delete(k); } stav('Zverejnené ✓'); }
+    try { for (const k of [...zmenene]) { await DB.uloz(k, cisto[k]()); zmenene.delete(k); } stav('Zverejnené ✓'); DB.citaj().then(d => { videne = JSON.stringify(d); }).catch(() => {}); }
     catch (err) {
       if (err.status === 401) { stav(''); $('.s-login').hidden = false; $('.s-login .s-stav').textContent = 'Prihlásenie vypršalo. Prihláste sa znova, zmeny ostali.'; $('.s-login').scrollIntoView(); }
       else stav(err.status === 403 ? 'Tento účet nemôže meniť web.' : 'Nepodarilo sa uložiť. Skontrolujte internet a skúste znova.', true);
@@ -171,9 +171,16 @@
   addEventListener('beforeunload', e => { if (zmenene.size) e.preventDefault(); });
 
   /* ---------- вход ---------- */
+  let videne = '';
+  /* iná karta alebo iný človek medzitým niečo zmenil: načítame čerstvé, ak tu nie sú rozpísané zmeny */
+  const cerstve = async () => {
+    if (document.hidden || !menu || zmenene.size) return;
+    try { if (JSON.stringify(await DB.citaj()) !== videne && !zmenene.size) { await start(); stav('Načítané najnovšie údaje'); } } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', cerstve); addEventListener('focus', cerstve);
   const start = async () => {
     try {
-      const d = await DB.citaj();
+      const d = await DB.citaj(); videne = JSON.stringify(d);
       obedy = d.obedy || { stale: structuredClone(STALE), dni: {} }; hodiny = d.hodiny || structuredClone(DB.HODINY);
       menu = d.menu || await fetch('menu.json?v=3').then(r => r.json());
     } catch (e) { $('.s-ukazka').hidden = false; $('.s-ukazka').textContent = 'Údaje sa nenačítali. Skontrolujte internet a obnovte stránku.'; return; }
